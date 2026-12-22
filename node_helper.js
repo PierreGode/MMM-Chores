@@ -908,6 +908,7 @@ function getNextDate(dateStr, recurring) {
  * @param {String} date - The target date for this instance (format: YYYY-MM-DD)
  * 
  * @returns {Object|null} - The newly created task object, or null if inputs are invalid
+ *                          or this series already has an instance for the target date
  * 
  * Side Effects (GUARDED BY LOCK):
  *   - Calls ensureTaskSeriesMetadata(templateTask) - may add metadata to template
@@ -916,10 +917,23 @@ function getNextDate(dateStr, recurring) {
  * 
  * Example:
  *   const instance = createRecurringInstanceFromTask(weeklyCleanTask, '2026-06-12');
- *   // instance is now also in the global tasks array
+ *   // instance is now also in the global tasks array, unless that series date exists
  */
 function createRecurringInstanceFromTask(templateTask, date) {
   if (!templateTask || !date) return null;
+
+  const seriesId = getSeriesId(templateTask);
+  const duplicateExists = tasks.some(task =>
+    getSeriesId(task) === seriesId &&
+    task.date === date &&
+    !task.deleted
+  );
+
+  if (duplicateExists) {
+    Log.log(`createRecurringInstanceFromTask: Skipping duplicate series ${seriesId} on ${date}`);
+    return null;
+  }
+
   ensureTaskSeriesMetadata(templateTask);
 
   const newTask = {
@@ -2019,16 +2033,22 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
       }
 
       // When a recurring task is marked complete, create the next instance.
+      // CRITICAL: Wrap in lock to protect createRecurringInstanceFromTask call.
+      // This ensures:
+      //   1. Duplicate check in createRecurringInstanceFromTask runs atomically
+      //   2. No race between PUT handler and ensureRecurringInstancesUpToToday
+      //   3. Tasks array mutations are serialized
+      //
       // IMPORTANT: Only create instances for FUTURE dates (after today).
-      // Today's instance should already exist from ensureRecurringInstancesUpToToday()
-      // which runs with the lock during broadcastTasks(). If we create for today here,
-      // we'd create a duplicate because broadcastTasks() calls ensureRecurringInstancesUpToToday()
-      // immediately after, and both would try to create the same instance.
+      // Today's instance should be created by ensureRecurringInstancesUpToToday() which
+      // runs with the lock during broadcastTasks() immediately after this block.
       if (!prevDone && task.done && task.recurring && task.recurring !== "none") {
         const nextDate = getNextDate(task.date, task.recurring);
         const today = getLocalISO(new Date()).slice(0, 10);
         if (nextDate && nextDate > today) {
-          createRecurringInstanceFromTask(task, nextDate);
+          await withRecurringTaskLock(() => {
+            createRecurringInstanceFromTask(task, nextDate);
+          });
         }
       }
 
