@@ -16,13 +16,6 @@ try {
   LANGUAGES = {};
 }
 
-// Use built-in fetch if available (Node 18+) otherwise fall back to node-fetch
-let fetchFn = global.fetch;
-if (!fetchFn) {
-  fetchFn = (...args) =>
-    import("node-fetch").then(({ default: fetch }) => fetch(...args));
-}
-
 let openaiLoaded = true;
 let OpenAI;
 try {
@@ -475,7 +468,7 @@ function sendPushover(self, settings, message) {
     user: config.pushoverUser,
     message
   });
-  fetchFn("https://api.pushover.net/1/messages.json", {
+  fetch("https://api.pushover.net/1/messages.json", {
     method: "POST",
     body: params
   }).catch(err => Log.error("MMM-Chores: Failed to send Pushover notification", err));
@@ -1698,7 +1691,7 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
       if (this.config.login && this.internalToken) {
         headers["x-auth-token"] = this.internalToken;
       }
-      await fetchFn(`http://localhost:${port}/api/tasks/${id}`, {
+      await fetch(`http://localhost:${port}/api/tasks/${id}`, {
         method: "PUT",
         headers,
         body: JSON.stringify(body)
@@ -1708,7 +1701,7 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
       if (this.config.login && this.internalToken) {
         getHeaders["x-auth-token"] = this.internalToken;
       }
-      const res = await fetchFn(`http://localhost:${port}/api/tasks`, { headers: getHeaders });
+      const res = await fetch(`http://localhost:${port}/api/tasks`, { headers: getHeaders });
       const latest = await res.json();
 
       // Keep historical data for analytics by excluding only deleted and
