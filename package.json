@@ -12,6 +12,7 @@
     "type": "git",
     "url": "https://github.com/PierreGode/MMM-Chores"
   },
+  "type": "commonjs",
   "main": "MMM-Chores.js",
   "scripts": {
     "postinstall": "node -e \"if (!require('fs').existsSync('data.json')) { require('fs').writeFileSync('data.json', JSON.stringify({ tasks: [] }, null, 2)); }\""
