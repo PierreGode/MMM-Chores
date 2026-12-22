@@ -15,6 +15,7 @@
   "type": "commonjs",
   "main": "MMM-Chores.js",
   "scripts": {
+    "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-Chores/demo.config.js node --run start:dev",
     "postinstall": "node -e \"if (!require('fs').existsSync('data.json')) { require('fs').writeFileSync('data.json', JSON.stringify({ tasks: [] }, null, 2)); }\""
   },
   "author": "Pierre Gode",
