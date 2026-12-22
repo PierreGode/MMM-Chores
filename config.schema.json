@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "updateInterval": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 60000,
+      "description": "Mirror refresh interval in milliseconds"
+    },
+    "adminPort": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 5003,
+      "description": "HTTP port for the admin interface"
+    },
+    "settings": {
+      "description": "Settings access mode: unlocked, locked, or a six-digit PIN",
+      "oneOf": [
+        { "type": "string", "enum": ["locked", "unlocked"] },
+        { "type": "string", "pattern": "^\\d{6}$" }
+      ],
+      "default": "locked"
+    },
+    "showDays": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Number of upcoming days whose tasks are displayed"
+    },
+    "showPast": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show unfinished overdue tasks"
+    },
+    "dateFormatting": {
+      "type": "string",
+      "default": "yyyy-mm-dd",
+      "description": "Date format used for chores"
+    },
+    "textMirrorSize": {
+      "type": "string",
+      "enum": ["small", "medium", "large"],
+      "default": "small",
+      "description": "Mirror text size"
+    },
+    "useAI": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable AI features"
+    },
+    "openaiApiKey": { "type": "string", "default": "", "description": "OpenAI API key" },
+    "pushoverApiKey": { "type": "string", "default": "", "description": "Pushover API key" },
+    "pushoverUser": { "type": "string", "default": "", "description": "Pushover user key" },
+    "pushoverEnabled": { "type": "boolean", "default": false, "description": "Enable Pushover reminders" },
+    "reminderTime": { "type": "string", "default": "", "description": "Daily reminder time, e.g. HH:mm" },
+    "login": { "type": "boolean", "default": false, "description": "Enable the admin login" },
+    "users": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["username", "permission"],
+        "properties": {
+          "username": { "type": "string", "minLength": 1 },
+          "password": { "type": "string", "default": "" },
+          "permission": { "type": "string", "enum": ["read", "write", "regular"] }
+        }
+      },
+      "description": "Admin, read, write, and regular users"
+    },
+    "showAnalyticsOnMirror": { "type": "boolean", "default": false },
+    "analyticsCards": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string",
+        "enum": ["weekly", "weekdays", "perPerson", "perPersonFinished", "perPersonFinishedWeek", "perPersonUnfinished", "perPersonUnfinishedWeek", "taskmaster", "lazyLegends", "speedDemons", "weekendWarriors", "slacker9000"]
+      },
+      "description": "Analytics boards shown on the mirror"
+    },
+    "showCoinsOnMirror": { "type": "boolean", "default": true },
+    "showLevelOnMirror": { "type": "boolean", "default": true },
+    "showRedeemedRewards": { "type": "boolean", "default": true },
+    "usePointSystem": { "type": "boolean", "default": false },
+    "groupPerUserOnMirror": { "type": "boolean", "default": false },
+    "leveling": {
+      "type": "object",
+      "default": {
+        "enabled": true,
+        "mode": "years",
+        "yearsToMaxLevel": 3,
+        "choresPerWeekEstimate": 4,
+        "choresToMaxLevel": 0
+      },
+      "properties": {
+        "enabled": { "type": "boolean", "default": true },
+        "mode": { "type": "string", "enum": ["years", "chores"] },
+        "yearsToMaxLevel": { "type": "number", "minimum": 0 },
+        "choresPerWeekEstimate": { "type": "number", "minimum": 0 },
+        "choresToMaxLevel": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Level progression settings"
+    },
+    "levelTitles": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "default": ["Junior", "Apprentice", "Journeyman", "Experienced", "Expert", "Veteran", "Master", "Grandmaster", "Legend", "Mythic"],
+      "items": { "type": "string" },
+      "description": "Titles for ten-level intervals"
+    },
+    "customLevelTitles": {
+      "type": "object",
+      "default": {},
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 10,
+        "maxItems": 10,
+        "items": { "type": "string" }
+      },
+      "description": "Per-person array of ten level titles"
+    },
+    "voiceAssistant": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "language": null,
+        "continuous": false,
+        "interimResults": false,
+        "maxAlternatives": 1,
+        "ttsEnabled": true,
+        "ttsVoice": "default",
+        "ttsRate": 1,
+        "ttsPitch": 1,
+        "showTranscription": true,
+        "wakeWord": null
+      },
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "language": { "type": ["string", "null"] },
+        "continuous": { "type": "boolean", "default": false },
+        "interimResults": { "type": "boolean", "default": false },
+        "maxAlternatives": { "type": "integer", "minimum": 1, "default": 1 },
+        "ttsEnabled": { "type": "boolean", "default": true },
+        "ttsVoice": { "type": "string", "default": "default" },
+        "ttsRate": { "type": "number", "minimum": 0.1, "maximum": 3, "default": 1 },
+        "ttsPitch": { "type": "number", "minimum": 0, "maximum": 2, "default": 1 },
+        "showTranscription": { "type": "boolean", "default": true },
+        "wakeWord": { "type": ["string", "null"] }
+      }
+    },
+    "ttsAudio": {
+      "type": "object",
+      "default": { "volume": 0.7, "pauseMs": 600, "fadeMs": 120 },
+      "properties": {
+        "volume": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.7 },
+        "pauseMs": { "type": "integer", "minimum": 0, "default": 600 },
+        "fadeMs": { "type": "integer", "minimum": 0, "default": 120 }
+      }
+    }
+  }
+}
