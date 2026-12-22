@@ -3,11 +3,11 @@
 let currentLang = 'en';
 let peopleCache = [];
 let tasksCache = [];
-let chartInstances = {};
+const chartInstances = {};
 let chartIdCounter = 0;
 let boardTitleMap = {};
 let calendarView = 'week';
-let calendarDate = new Date();
+const calendarDate = new Date();
 let localizedMonths = [];
 let localizedWeekdays = [];
 let levelingEnabled = true;
@@ -28,22 +28,20 @@ let personRewardsTarget = null;
 let editCoinsPersonId = null;
 let levelTitles = [];
 let taskPointsRules = [];
-let aiChatHistory = [];
+const aiChatHistory = [];
 let aiChatRecognizer = null;
 let aiChatListening = false;
 let aiChatInitialized = false;
 let aiChatEnabled = false;
 let aiChatTtsEnabled = false;
-let aiResponseAudio = new Audio(); // Global audio object for AI responses
+const aiResponseAudio = new Audio(); // Global audio object for AI responses
 let aiAutoStopTimer = null;
 window.isAiSpeaking = false;
 const DEFAULT_TTS_AUDIO = { volume: 0.7, pauseMs: 600, fadeMs: 120 };
 let ttsAudio = { ...DEFAULT_TTS_AUDIO };
-let userSettings = {};
 const MY_TASKS_FILTER_KEY = 'mmm-chores-my-tasks';
 let showMyTasksOnly = localStorage.getItem(MY_TASKS_FILTER_KEY) === '1';
 let audioContext = null;
-let silenceAudioBuffer = null;
 const TASK_SERIES_FILTER_KEY = 'mmm-chores-series-filter';
 let showTaskSeriesRootsOnly = localStorage.getItem(TASK_SERIES_FILTER_KEY) === '1';
 const TASK_GROUP_FILTER_KEY = 'mmm-chores-group-filter';
@@ -195,7 +193,6 @@ async function fetchUserSettings() {
     const res = await authFetch('/api/settings');
     if (!res.ok) throw new Error('Failed fetching user settings');
     const data = await res.json();
-    userSettings = data.userSettings || {};
     currentUserName = currentUserName || data.currentUser || null;
     currentPersonId = data.currentPersonId || null;
     if (data.permission) userPermission = data.permission;
@@ -263,7 +260,7 @@ function initSettingsForm(settings) {
     taskPointsRules = settings.taskPointsRules;
     renderTaskPointsRules();
   }
-  
+
   // Populate gift points person select
   populateGiftPersonSelect();
 
@@ -281,7 +278,7 @@ function initSettingsForm(settings) {
   // Initialize reward system selection
   const coinSystemEnabled = settings.useCoinSystem ?? settings.usePointSystem ?? false;
   const levelingEnabled = settings.levelingEnabled !== false;
-  
+
   let currentSystem = 'level';
   if (coinSystemEnabled) {
     currentSystem = 'coins';
@@ -364,7 +361,7 @@ function initSettingsForm(settings) {
     if (levelSystemCard && coinSystemCard) {
       levelSystemCard.classList.toggle('selected', system === 'level');
       coinSystemCard.classList.toggle('selected', system === 'coins');
-      
+
       if (system === 'none') {
         levelSystemCard.style.opacity = '0.5';
         coinSystemCard.style.opacity = '0.5';
@@ -434,7 +431,6 @@ function initSettingsForm(settings) {
   const showLevelOnMirror = document.getElementById('settingsShowLevelOnMirror');
   const showLevelOnMirrorContainer = document.getElementById('settingsShowLevelOnMirrorContainer');
   const groupPerUserOnMirror = document.getElementById('settingsGroupPerUserOnMirror');
-  const groupPerUserOnMirrorContainer = document.getElementById('settingsGroupPerUserOnMirrorContainer');
   const showRedeemedRewards = document.getElementById('settingsShowRedeemedRewards');
   const showRedeemedRewardsContainer = document.getElementById('settingsShowRedeemedRewardsContainer');
   // levelEnable moved to top
@@ -483,7 +479,7 @@ function initSettingsForm(settings) {
   if (aiAudioEnabledToggle) {
     aiAudioEnabledToggle.addEventListener('change', updateVoiceVisibility);
   }
-  
+
   updateAiSettingsVisibility();
   const pushoverEnable = document.getElementById('settingsPushoverEnable');
   const reminderTime = document.getElementById('settingsReminderTime');
@@ -516,7 +512,7 @@ function initSettingsForm(settings) {
   if (pushoverEnable) pushoverEnable.checked = !!settings.pushoverEnabled;
   if (reminderTime) reminderTime.value = settings.reminderTime || '';
   if (backgroundSelect) backgroundSelect.value = settings.background || '';
-  
+
   // Show/hide Rewards tab setting based on coins system
   if (showRewardsTabContainer) {
     if (currentSystem === 'coins') {
@@ -609,7 +605,7 @@ function initSettingsForm(settings) {
   async function handleSettingsSave() {
     const rewardSystemDisabled = disableRewardSystem ? disableRewardSystem.checked : false;
     const coinSystemSelected = !rewardSystemDisabled && (useCoinSystem ? useCoinSystem.checked : false);
-    
+
     // Determine leveling enabled state
     let levelingEnabledValue = false;
     if (!rewardSystemDisabled && !coinSystemSelected) {
@@ -664,7 +660,6 @@ function initSettingsForm(settings) {
           const error = await res.json();
           throw new Error(error.error || 'Failed to save settings');
         }
-        userSettings = userOnly;
         settings = { ...settings, ...userOnly };
         setBackground(userOnly.background);
         localStorage.setItem('choresBackground', userOnly.background || '');
@@ -698,10 +693,10 @@ function initSettingsForm(settings) {
       settingsSaved = true;
       setBackground(newSettings.background);
       localStorage.setItem('choresBackground', newSettings.background || '');
-      
+
       // Update rewards tab based on new system
       updateRewardsTabVisibility(newSettings.useCoinSystem, newSettings.showRewardsTab);
-      
+
       // Refresh data if switching systems
       const previousCoinSetting = settings.useCoinSystem ?? settings.usePointSystem ?? false;
       if (previousCoinSetting !== newSettings.useCoinSystem) {
@@ -745,7 +740,7 @@ function updateRewardsTabVisibility(useCoinSystem, showRewardsTab = true) {
   const rewardsSystemDisabled = document.getElementById('rewardsSystemDisabled');
   const rewardsTabButton = document.querySelector('[data-bs-target="#rewards"]');
   const rewardsTabLi = rewardsTabButton ? rewardsTabButton.closest('li') : null;
-  
+
   // Show/hide the rewards tab button itself
   if (rewardsTabLi) {
     if (useCoinSystem && showRewardsTab) {
@@ -754,7 +749,7 @@ function updateRewardsTabVisibility(useCoinSystem, showRewardsTab = true) {
       rewardsTabLi.style.display = 'none';
     }
   }
-  
+
   // Show appropriate content in rewards tab
   if (rewardsSystemEnabled && rewardsSystemDisabled) {
     if (useCoinSystem) {
@@ -771,17 +766,17 @@ function updateCoinTotalsPreview() {
   const preview = document.getElementById('coinTotalsPreview');
   if (!preview) return;
   const t = LANGUAGES[currentLang];
-  
+
   if (peopleCache.length === 0) {
     preview.textContent = t.noPeople || 'No people added yet';
     return;
   }
-  
+
   const pointsText = peopleCache.map(person => {
     const points = person.points || 0;
     return `${person.name}: ${points} ${t.pointsLabel || 'coins'}`;
   }).join('\n');
-  
+
   preview.textContent = pointsText || t.coinTotalsLoading || t.loadingLabel || 'Loading...';
 }
 
@@ -862,21 +857,6 @@ function waitMs(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function fadeInAudioElement(el, targetVolume, durationMs) {
-  const target = clamp(targetVolume, 0, 1);
-  const steps = Math.max(4, Math.ceil(durationMs / 25));
-  const stepDur = durationMs / steps;
-  let current = 0;
-  el.volume = 0;
-  const id = setInterval(() => {
-    current += target / steps;
-    el.volume = Math.min(current, target);
-    if (current >= target) {
-      clearInterval(id);
-    }
-  }, stepDur);
-}
-
 function initAudioContext() {
   if (!audioContext) {
     audioContext = new (window.AudioContext || window.webkitAudioContext)();
@@ -900,7 +880,7 @@ async function prependSilenceToAudio(audioBlob, silenceDurationMs) {
   const ctx = initAudioContext();
   const arrayBuffer = await audioBlob.arrayBuffer();
   const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
-  
+
   const silentBuffer = createSilentBuffer(silenceDurationMs);
   const totalLength = silentBuffer.length + audioBuffer.length;
   const combined = ctx.createBuffer(
@@ -908,13 +888,13 @@ async function prependSilenceToAudio(audioBlob, silenceDurationMs) {
     totalLength,
     audioBuffer.sampleRate
   );
-  
+
   for (let channel = 0; channel < audioBuffer.numberOfChannels; channel++) {
     const outputData = combined.getChannelData(channel);
     const audioData = audioBuffer.getChannelData(channel);
     outputData.set(audioData, silentBuffer.length);
   }
-  
+
   return combined;
 }
 
@@ -946,37 +926,6 @@ function updateAiMicState(listening) {
   }
 }
 
-function stopAiChatListeningSession() {
-  if (aiAutoStopTimer) {
-    clearTimeout(aiAutoStopTimer);
-    aiAutoStopTimer = null;
-  }
-  if (aiChatRecognizer) {
-    try {
-      aiChatRecognizer.onend = null;
-      aiChatRecognizer.onresult = null;
-      aiChatRecognizer.onerror = null;
-      aiChatRecognizer.stop();
-    } catch (e) {}
-    aiChatRecognizer = null;
-  }
-  aiChatListening = false;
-  updateAiMicState(false);
-}
-
-async function ensureMicStoppedPause() {
-  stopAiChatListeningSession();
-  await waitMs(ttsAudio.pauseMs || DEFAULT_TTS_AUDIO.pauseMs);
-}
-
-function isIosDevice() {
-  if (typeof navigator === 'undefined') return false;
-  const ua = navigator.userAgent || '';
-  const isiOS = /iPad|iPhone|iPod/.test(ua);
-  const iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-  return isiOS || iPadOS;
-}
-
 function initAiChatSpeechRecognition() {
   if (typeof window === 'undefined') return;
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -986,7 +935,7 @@ function initAiChatSpeechRecognition() {
   if (aiChatRecognizer) {
     try {
       aiChatRecognizer.abort();
-    } catch (e) {}
+    } catch {}
     aiChatRecognizer = null;
   }
 
@@ -1026,7 +975,7 @@ function initAiChatSpeechRecognition() {
       clearTimeout(aiAutoStopTimer);
       aiAutoStopTimer = null;
     }
-    
+
     // If AI is speaking, ignore input to prevent echo loop
     if (window.isAiSpeaking) return;
 
@@ -1048,7 +997,7 @@ function initAiChatSpeechRecognition() {
     if (input) {
       if (finalTranscript) {
         input.value = finalTranscript.trim();
-        sendAiChatMessage(true);
+        sendAiChatMessage();
       } else if (interimTranscript) {
         input.value = interimTranscript;
       }
@@ -1069,7 +1018,7 @@ async function speakAiResponse(text, audioBase64, onComplete) {
     finishSpeaking();
     return;
   }
-  
+
   // If we have OpenAI TTS audio, play it
   if (audioBase64) {
     try {
@@ -1077,33 +1026,33 @@ async function speakAiResponse(text, audioBase64, onComplete) {
         [Uint8Array.from(atob(audioBase64), c => c.charCodeAt(0))],
         { type: 'audio/mpeg' }
       );
-      
+
       // Prepend 500ms of silence to prevent clipping
       const audioBufferWithSilence = await prependSilenceToAudio(audioBlob, 500);
       const ctx = initAudioContext();
       const source = ctx.createBufferSource();
       source.buffer = audioBufferWithSilence;
-      
+
       const gainNode = ctx.createGain();
       source.connect(gainNode);
       gainNode.connect(ctx.destination);
-      
+
       // Ensure context is resumed
       if (ctx.state === 'suspended') {
         await ctx.resume();
       }
-      
+
       // Start at zero volume and fade in
       const targetVol = clamp(ttsAudio.volume, 0, 1);
       const fadeMs = ttsAudio.fadeMs || DEFAULT_TTS_AUDIO.fadeMs;
       const now = ctx.currentTime;
       gainNode.gain.setValueAtTime(0, now);
       gainNode.gain.linearRampToValueAtTime(targetVol, now + (fadeMs / 1000));
-      
+
       source.onended = () => {
         finishSpeaking();
       };
-      
+
       // Start playback - silence will play first
       source.start(0);
       return;
@@ -1113,7 +1062,7 @@ async function speakAiResponse(text, audioBase64, onComplete) {
       window.isAiSpeaking = false; // Reset flag before fallback
     }
   }
-  
+
   // Fallback to browser TTS if no audio provided
   fallbackToWebSpeech(text, finishSpeaking);
 }
@@ -1145,32 +1094,14 @@ async function fallbackToWebSpeech(text, onComplete) {
   }
 }
 
-function startListeningWithTimeout() {
-  if (!aiChatEnabled) return;
-  
-  // Start listening if not already
-  if (!aiChatListening) {
-    toggleAiChatListening();
-  }
-  
-  // Set timeout to stop listening if no speech detected
-  if (aiAutoStopTimer) clearTimeout(aiAutoStopTimer);
-  aiAutoStopTimer = setTimeout(() => {
-    if (aiChatListening && aiChatRecognizer) {
-      console.log("Auto-stop listening due to inactivity");
-      aiChatRecognizer.stop();
-    }
-  }, 7000);
-}
-
 function toggleAiChatListening() {
   if (!aiChatEnabled) return;
-  
+
   // Warm up audio context on user interaction
   if (audioContext && audioContext.state === 'suspended') {
     audioContext.resume().catch(e => console.log('Audio context resume failed', e));
   }
-  
+
   // Unlock/warm up the global audio object with silence
   aiResponseAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAAAAAA==";
   aiResponseAudio.play().catch(e => console.log("Audio unlock failed", e));
@@ -1202,15 +1133,15 @@ function toggleAiChatListening() {
   }
 }
 
-async function sendAiChatMessage(isVoice = false) {
+async function sendAiChatMessage() {
   if (!aiChatEnabled) return;
-  
+
   // Try to warm up audio if this was a click interaction
   if (audioContext && audioContext.state === 'suspended') {
-    audioContext.resume().catch(e => {});
+    audioContext.resume().catch(() => {});
   }
   aiResponseAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAAAAAA==";
-  aiResponseAudio.play().catch(e => {}); // Ignore errors if not a user interaction
+  aiResponseAudio.play().catch(() => {}); // Ignore errors if not a user interaction
 
   const { input, send, mic } = getAiChatNodes();
   const prompt = (input && input.value ? input.value.trim() : '');
@@ -1227,8 +1158,8 @@ async function sendAiChatMessage(isVoice = false) {
   // Do not disable mic button, so user can stop if they want?
   // But we might want to prevent toggling while sending?
   // Let's keep mic enabled but maybe ignore input in onresult if send is disabled.
-  // if (mic) mic.disabled = true; 
-  
+  // if (mic) mic.disabled = true;
+
   setAiChatStatus(t.aiChatWorking || 'Thinking...');
   let micReleased = false;
   let playbackCompleted = false;
@@ -1252,12 +1183,12 @@ async function sendAiChatMessage(isVoice = false) {
     const reply = data.reply || data.response || t.aiChatNoReply || 'No response from AI.';
     aiChatHistory.push({ role: 'assistant', content: reply });
     appendAiChatBubble('assistant', reply);
-    
+
     speakAiResponse(reply, data.audio, () => {
       playbackCompleted = true;
       releaseMic();
     });
-    
+
     setAiChatStatus(t.aiChatReady || 'Ready', 'success');
 
     if (data.dataChanged) {
@@ -1306,17 +1237,22 @@ function setupAiChat() {
 function openSettingsToRewardSystem() {
   const settingsModal = document.getElementById('settingsModal');
   const useCoinSystem = document.getElementById('useCoinSystem');
-  
+
   if (settingsModal && useCoinSystem) {
     const modal = new bootstrap.Modal(settingsModal);
     modal.show();
-    
+
     // After modal opens, select coins system
     setTimeout(() => {
       useCoinSystem.checked = true;
       useCoinSystem.dispatchEvent(new Event('change'));
     }, 500);
   }
+}
+
+const enableRewardsButton = document.getElementById('coinsSystemDisabledButton');
+if (enableRewardsButton) {
+  enableRewardsButton.addEventListener('click', openSettingsToRewardSystem);
 }
 
 // ==========================
@@ -1732,7 +1668,7 @@ function setLanguage(lang) {
   if (taskSeriesFilterLabel) {
     taskSeriesFilterLabel.textContent = t.taskSeriesFilterLabel || 'Show recurring tasks only';
   }
-  
+
   const groupByPersonLabel = document.querySelector('label[for="tasksGroupByPerson"]');
   if (groupByPersonLabel) {
     groupByPersonLabel.textContent = t.groupByPersonLabel || 'Group by person';
@@ -1761,7 +1697,7 @@ function setLanguage(lang) {
     taskGroupByPersonToggle.checked = showTaskGroupByPerson;
     // Show for write and screen users
     taskGroupByPersonWrapper.style.display = (userPermission === 'write' || userPermission === 'screen') ? '' : 'none';
-    
+
     if (!taskGroupByPersonToggle.dataset.bound) {
       taskGroupByPersonToggle.addEventListener('change', (event) => {
         showTaskGroupByPerson = event.target.checked;
@@ -1838,32 +1774,32 @@ function setLanguage(lang) {
   if (newFeatureBadge) newFeatureBadge.textContent = t.newFeatureBadge;
   const migrationWarning = document.querySelector('[data-i18n="migrationWarning"]');
   if (migrationWarning) migrationWarning.textContent = t.migrationWarning;
-  
+
   const displaySettingsTitle = document.querySelector('[data-i18n="displaySettingsTitle"]');
   if (displaySettingsTitle) displaySettingsTitle.textContent = t.displaySettingsTitle;
   const showRewardsTabLabel = document.querySelector('[data-i18n="showRewardsTabLabel"]');
   if (showRewardsTabLabel) showRewardsTabLabel.textContent = t.showRewardsTabLabel;
   const showCoinsOnMirrorLabel = document.querySelector('[data-i18n="showCoinsOnMirrorLabel"]');
   if (showCoinsOnMirrorLabel) showCoinsOnMirrorLabel.textContent = t.showCoinsOnMirrorLabel;
-  
+
   const levelSystemSettingsTitle = document.querySelector('[data-i18n="levelSystemSettingsTitle"]');
   if (levelSystemSettingsTitle) levelSystemSettingsTitle.textContent = t.levelSystemSettingsTitle;
   const configureLevelTitlesBtn = document.querySelector('[data-i18n="configureLevelTitlesBtn"]');
   if (configureLevelTitlesBtn) configureLevelTitlesBtn.textContent = t.configureLevelTitlesBtn;
-  
+
   const coinsSystemSettingsTitle = document.querySelector('[data-i18n="coinsSystemSettingsTitle"]');
   if (coinsSystemSettingsTitle) coinsSystemSettingsTitle.textContent = t.coinsSystemSettingsTitle;
-  
+
   const aiFeaturesTitle = document.querySelector('[data-i18n="aiFeaturesTitle"]');
   if (aiFeaturesTitle) aiFeaturesTitle.textContent = t.aiFeaturesTitle;
   const aiAudioLabel = document.querySelector('[data-i18n="aiAudioLabel"]');
   if (aiAudioLabel) aiAudioLabel.textContent = t.aiAudioLabel;
   const aiAudioHelp = document.querySelector('[data-i18n="aiAudioHelp"]');
   if (aiAudioHelp) aiAudioHelp.textContent = t.aiAudioHelp;
-  
+
   const advancedFeaturesTitle = document.querySelector('[data-i18n="advancedFeaturesTitle"]');
   if (advancedFeaturesTitle) advancedFeaturesTitle.textContent = t.advancedFeaturesTitle;
-  
+
   const maintenanceToolsTitle = document.querySelector('[data-i18n="maintenanceToolsTitle"]');
   if (maintenanceToolsTitle) maintenanceToolsTitle.textContent = t.maintenanceToolsTitle;
   const maintenanceToolsDesc = document.querySelector('[data-i18n="maintenanceToolsDesc"]');
@@ -1991,10 +1927,10 @@ function openEditCoinsModal(person) {
   const titleEl = document.getElementById('editCoinsModalTitle');
   const amountInput = document.getElementById('editCoinsAmount');
   const t = LANGUAGES[currentLang];
-  
+
   if (titleEl) titleEl.textContent = `${t.editCoinsModalTitle || 'Edit Coins'} - ${person.name}`;
   if (amountInput) amountInput.value = person.points || 0;
-  
+
   modal.show();
 }
 
@@ -2003,9 +1939,9 @@ function renderTaskPointsRules() {
   const list = document.getElementById('taskPointsRulesList');
   if (!list) return;
   const t = LANGUAGES[currentLang];
-  
+
   list.innerHTML = '';
-  
+
   if (taskPointsRules.length === 0) {
     const li = document.createElement('li');
     li.className = 'list-group-item text-center text-muted small';
@@ -2013,7 +1949,7 @@ function renderTaskPointsRules() {
     list.appendChild(li);
     return;
   }
-  
+
   taskPointsRules.forEach((rule, index) => {
     const li = document.createElement('li');
     li.className = 'list-group-item d-flex justify-content-between align-items-center py-2';
@@ -2057,16 +1993,16 @@ async function applyTaskPointsRules() {
     showToast(t.taskPointsApplyNone || 'No rules to apply', 'warning');
     return;
   }
-  
+
   let updatedCount = 0;
-  
+
   for (const task of tasksCache) {
     if (task.deleted) continue;
-    
+
     for (const rule of taskPointsRules) {
       const pattern = rule.pattern.toLowerCase();
       const taskName = task.name.toLowerCase();
-      
+
       if (taskName.includes(pattern)) {
         if (task.points !== rule.points) {
           await authFetch(`/api/tasks/${task.id}`, {
@@ -2080,7 +2016,7 @@ async function applyTaskPointsRules() {
       }
     }
   }
-  
+
   await fetchTasks();
   const successMsg = (t.taskPointsApplySuccess || 'Applied rules to {count} task(s)').replace('{count}', updatedCount);
   showToast(successMsg, 'success');
@@ -2109,7 +2045,7 @@ function populateGiftPersonSelect() {
   if (!select) return;
   const t = LANGUAGES[currentLang];
   const placeholder = t.selectPersonLabel || 'Select person…';
-  
+
   select.innerHTML = `<option value="">${placeholder}</option>`;
   peopleCache.forEach(person => {
     const option = document.createElement('option');
@@ -2181,7 +2117,7 @@ function renderPeople() {
   const visiblePeople = isRegular && currentPersonId
     ? peopleCache.filter(p => p.id === currentPersonId)
     : peopleCache.slice();
-  
+
   // Check if coin system is active
   const useCoinSystem = document.getElementById('useCoinSystem');
   const isCoinSystemActive = useCoinSystem && useCoinSystem.checked;
@@ -2199,7 +2135,7 @@ function renderPeople() {
     li.className = "list-group-item d-flex justify-content-between align-items-center";
     const info = document.createElement("span");
     info.textContent = person.name;
-    
+
     // Show coins if coin system is active, otherwise show level
     if (isCoinSystemActive) {
       const small = document.createElement("small");
@@ -2220,9 +2156,15 @@ function renderPeople() {
     if (userPermission === 'write') {
       const actions = document.createElement('div');
       actions.className = 'btn-group btn-group-sm';
-      
-      // Show redeem reward button if coin system is active
+
       if (isCoinSystemActive) {
+        const editCoinsBtn = document.createElement('button');
+        editCoinsBtn.className = 'btn btn-outline-secondary';
+        editCoinsBtn.title = LANGUAGES[currentLang].editCoinsModalTitle || 'Edit Coins';
+        editCoinsBtn.innerHTML = '<i class="bi bi-coin"></i>';
+        editCoinsBtn.onclick = () => openEditCoinsModal(person);
+        actions.appendChild(editCoinsBtn);
+
         const redeemBtn = document.createElement('button');
         redeemBtn.className = 'btn btn-outline-success';
         redeemBtn.title = LANGUAGES[currentLang].redeemReward || 'Redeem Reward';
@@ -2237,7 +2179,7 @@ function renderPeople() {
         viewBtn.onclick = () => showPersonRewards(person);
         actions.appendChild(viewBtn);
       }
-      
+
       const delBtn = document.createElement('button');
       delBtn.className = 'btn btn-outline-danger';
       delBtn.title = LANGUAGES[currentLang].remove;
@@ -2345,7 +2287,7 @@ function renderTasks() {
     // Group tasks by person
     const grouped = {};
     const unassigned = [];
-    
+
     visibleTasks.forEach(task => {
       if (task.assignedTo) {
         if (!grouped[task.assignedTo]) grouped[task.assignedTo] = [];
@@ -2360,7 +2302,7 @@ function renderTasks() {
       const pid = parseInt(personId, 10);
       const person = peopleCache.find(p => p.id === pid);
       const name = person ? person.name : (t.unknownPerson || 'Unknown');
-      
+
       renderTaskGroup(list, name, grouped[personId], t, canWrite, canDelete, isCoinSystemActive);
     });
 
@@ -2439,21 +2381,21 @@ function renderTasks() {
 function renderTaskGroup(container, title, tasks, t, canWrite, canDelete, isCoinSystemActive) {
   const card = document.createElement('div');
   card.className = 'card mb-3 task-group-card';
-  
+
   const header = document.createElement('div');
   header.className = 'card-header task-group-header fw-bold';
   header.textContent = title;
-  
+
   const body = document.createElement('div');
   body.className = 'card-body p-0';
-  
+
   const ul = document.createElement('ul');
   ul.className = 'list-group list-group-flush';
-  
+
   tasks.forEach(task => {
     ul.appendChild(createTaskElement(task, t, canWrite, canDelete, isCoinSystemActive));
   });
-  
+
   body.appendChild(ul);
   card.appendChild(header);
   card.appendChild(body);
@@ -2518,7 +2460,7 @@ function createTaskElement(task, t, canWrite, canDelete, isCoinSystemActive) {
       span.innerHTML += ` <span class="badge bg-warning text-dark">${task.points} ${t.pointsLabel || 'coins'}</span>`;
     }
     if (task.done) span.classList.add("task-done");
-    
+
     // Only show assigned person if NOT grouping by person
     if (!showTaskGroupByPerson) {
       const person = peopleCache.find(p => p.id === task.assignedTo);
@@ -2559,7 +2501,7 @@ function createTaskElement(task, t, canWrite, canDelete, isCoinSystemActive) {
     } else {
       li.append(left);
     }
-    
+
     return li;
 }
 
@@ -2842,7 +2784,7 @@ async function deletePerson(id) {
     await fetchPeople();
     await fetchTasks();
     showToast(LANGUAGES[currentLang].personDeleted || `${personName} deleted`, 'success');
-  } catch (e) {
+  } catch {
     showToast(LANGUAGES[currentLang].personDeleteFailed || 'Failed to delete person', 'danger');
   }
 }
@@ -2969,7 +2911,7 @@ function renderChart(canvasId, type) {
       chartType = "pie";
       const labels = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
       const dataArr = [0,0,0,0,0,0,0];
-      filteredTasks(t => true).forEach(t => {
+      filteredTasks(() => true).forEach(t => {
         const idx = (new Date(t.date).getDay() + 6) % 7;
         dataArr[idx]++;
       });
@@ -3197,12 +3139,6 @@ function renderChart(canvasId, type) {
 // ==========================
 // Theme, Språk och Init
 // ==========================
-function updateAllCharts() {
-  for (const [id, chart] of Object.entries(chartInstances)) {
-    const type = chart.boardType || "weekly";
-  }
-}
-
 const root = document.documentElement;
 const themeBtn = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
@@ -3230,7 +3166,7 @@ async function initApp() {
   const settingsResponse = await fetchUserSettings();
   const effectiveSettings = settingsResponse.effectiveSettings || settingsResponse;
   customLevelTitles = effectiveSettings.customLevelTitles || {};
-  
+
   if (userPermission !== 'write' && userPermission !== 'regular') {
     const personForm = document.getElementById('personForm');
     if (personForm) personForm.style.display = 'none';
@@ -3255,7 +3191,7 @@ async function initApp() {
   if (typeof effectiveSettings.levelingEnabled === "boolean") {
     levelingEnabled = effectiveSettings.levelingEnabled;
   }
-  
+
   // Fix PIN logic: prioritize settings from config (settingsResponse.settings)
   if (settingsResponse.settings) {
     settingsMode = settingsResponse.settings;
@@ -3302,7 +3238,7 @@ async function initApp() {
     if (logoutBtn) logoutBtn.style.display = 'none';
   } else if (logoutBtn) {
     logoutBtn.addEventListener('click', async () => {
-      try { await authFetch('/api/logout', { method: 'POST' }); } catch (e) {}
+      try { await authFetch('/api/logout', { method: 'POST' }); } catch {}
       localStorage.removeItem('choresToken');
       window.location.reload();
     });
@@ -3322,7 +3258,7 @@ async function initApp() {
   const coinSystemEnabled = effectiveSettings.useCoinSystem ?? effectiveSettings.usePointSystem ?? false;
   const rewardsTabVisible = effectiveSettings.showRewardsTab !== false;
   updateRewardsTabVisibility(coinSystemEnabled, rewardsTabVisible);
-  
+
   if (coinSystemEnabled) {
     await fetchRewards();
     await fetchRedemptions();
@@ -3490,7 +3426,7 @@ if (aiBtn) {
         showToast(`AI generated ${data.count} tasks!`, "success", 4000);
         await fetchTasks();
       }
-    } catch (e) {
+    } catch {
       showToast("AI generation failed. Server error.", "danger", 7000);
     } finally {
       aiBtn.disabled = false;
@@ -3505,7 +3441,6 @@ if (aiBtn) {
 
 let rewardsCache = [];
 let redemptionsCache = [];
-let editRewardId = null;
 let rewardFormEditId = null;
 
 async function fetchRewards() {
@@ -3798,12 +3733,12 @@ function renderPendingRedemptionsSettings(pending, t) {
 
 async function markRedemptionUsed(redemptionId) {
   if (!confirm('Mark this redemption as used?')) return;
-  
+
   try {
     await authFetch(`/api/redemptions/${redemptionId}/use`, { method: 'PUT' });
     await fetchRedemptions();
     showToast('Redemption marked as used', 'success');
-  } catch (e) {
+  } catch {
     showToast('Failed to mark redemption as used', 'danger');
   }
 }
@@ -3817,7 +3752,7 @@ function openRedeemModal(rewardId = null) {
   const currencyLabel = t.pointsLabel || 'coins';
   const personPlaceholder = t.selectPersonLabel || 'Select person...';
   const rewardPlaceholder = t.selectRewardLabel || 'Select reward...';
-  
+
   // Populate people
   personSelect.innerHTML = `<option value="">${personPlaceholder}</option>`;
   peopleCache.forEach(person => {
@@ -3826,7 +3761,7 @@ function openRedeemModal(rewardId = null) {
     option.textContent = `${person.name} (${person.points || 0} ${currencyLabel})`;
     personSelect.appendChild(option);
   });
-  
+
   // Populate rewards
   rewardSelect.innerHTML = `<option value="">${rewardPlaceholder}</option>`;
   rewardsCache.filter(r => r.active !== false).forEach(reward => {
@@ -3838,7 +3773,7 @@ function openRedeemModal(rewardId = null) {
     }
     rewardSelect.appendChild(option);
   });
-  
+
   info.style.display = 'none';
   modal.show();
 }
@@ -3856,54 +3791,38 @@ function updateRedeemInfo() {
   const info = document.getElementById('redeemInfo');
   const t = LANGUAGES[currentLang] || {};
   const currencyLabel = t.pointsLabel || 'coins';
-  
+
   if (!personId || !rewardId) {
     info.style.display = 'none';
     return;
   }
-  
+
   const person = peopleCache.find(p => p.id === personId);
   const reward = rewardsCache.find(r => r.id === rewardId);
-  
+
   if (!person || !reward) {
     info.style.display = 'none';
     return;
   }
-  
+
   const personPoints = person.points || 0;
   const canRedeem = personPoints >= reward.pointCost;
-  
+
   info.className = `alert ${canRedeem ? 'alert-success' : 'alert-danger'}`;
-  info.textContent = canRedeem 
+  info.textContent = canRedeem
     ? `${person.name} has enough ${currencyLabel} to redeem ${reward.name}`
     : `${person.name} needs ${reward.pointCost - personPoints} more ${currencyLabel} to redeem ${reward.name}`;
   info.style.display = 'block';
 }
 
-function editReward(rewardId) {
-  const reward = rewardsCache.find(r => r.id === rewardId);
-  if (!reward) return;
-  
-  editRewardId = rewardId;
-  const modal = new bootstrap.Modal(document.getElementById('editRewardModal'));
-  
-  document.getElementById('editRewardName').value = reward.name;
-  document.getElementById('editRewardPoints').value = reward.pointCost;
-  document.getElementById('editRewardDescription').value = reward.description || '';
-  document.getElementById('editRewardEmail').value = reward.emailTemplate || '';
-  document.getElementById('editRewardActive').checked = reward.active !== false;
-  
-  modal.show();
-}
-
 async function deleteReward(rewardId) {
   if (!confirm('Delete this reward? This action cannot be undone.')) return;
-  
+
   try {
     await authFetch(`/api/rewards/${rewardId}`, { method: 'DELETE' });
     await fetchRewards();
     showToast('Reward deleted', 'success');
-  } catch (e) {
+  } catch {
     showToast('Failed to delete reward', 'danger');
   }
 }
@@ -3923,7 +3842,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (typeof e.stopImmediatePropagation === 'function') {
         e.stopImmediatePropagation();
       }
-      
+
       const nameInput = document.getElementById('rewardName');
       const pointsInput = document.getElementById('rewardPoints');
       const descriptionInput = document.getElementById('rewardDescription');
@@ -3966,60 +3885,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
         cancelRewardFormEdit();
         await fetchRewards();
-      } catch (err) {
+      } catch {
         showToast(rewardFormEditId ? 'Failed to update reward' : 'Failed to add reward', 'danger');
       }
     });
   }
-  
-  // Edit reward form
-  const editRewardForm = document.getElementById('editRewardForm');
-  if (editRewardForm) {
-    editRewardForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      if (!editRewardId) return;
-      
-      const name = document.getElementById('editRewardName').value;
-      const pointCost = document.getElementById('editRewardPoints').value;
-      const description = document.getElementById('editRewardDescription').value;
-      const emailTemplate = document.getElementById('editRewardEmail').value;
-      const active = document.getElementById('editRewardActive').checked;
-      
-      try {
-        await authFetch(`/api/rewards/${editRewardId}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, pointCost, description, emailTemplate, active })
-        });
-        
-        bootstrap.Modal.getInstance(document.getElementById('editRewardModal')).hide();
-        await fetchRewards();
-        showToast('Reward updated', 'success');
-      } catch (e) {
-        showToast('Failed to update reward', 'danger');
-      }
-    });
-  }
-  
+
   // Redeem reward form
   const redeemRewardForm = document.getElementById('redeemRewardForm');
   if (redeemRewardForm) {
     redeemRewardForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
       const personId = parseInt(document.getElementById('redeemPerson').value);
       const rewardId = parseInt(document.getElementById('redeemReward').value);
-      
+
       if (!personId || !rewardId) return;
-      
+
       try {
         await authFetch('/api/redemptions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ personId, rewardId })
         });
-        
+
         bootstrap.Modal.getInstance(document.getElementById('redeemRewardModal')).hide();
         await fetchRedemptions();
         await fetchPeople(); // Refresh to update points
@@ -4030,60 +3919,60 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast(errorText, 'danger');
       }
     });
-    
+
     // Update info when selections change
     document.getElementById('redeemPerson').addEventListener('change', updateRedeemInfo);
     document.getElementById('redeemReward').addEventListener('change', updateRedeemInfo);
   }
-  
+
   // Edit coins form
   const editCoinsForm = document.getElementById('editCoinsForm');
   if (editCoinsForm) {
     editCoinsForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
       if (!editCoinsPersonId) return;
-      
+
       const newAmount = parseInt(document.getElementById('editCoinsAmount').value);
-      
+
       try {
         const person = peopleCache.find(p => p.id === editCoinsPersonId);
         if (!person) {
           showToast('Person not found', 'danger');
           return;
         }
-        
+
         person.points = newAmount;
-        
+
         // Save via settings endpoint to update the data file
         await authFetch('/api/settings', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ _updatePersonCoins: { personId: editCoinsPersonId, points: newAmount } })
         });
-        
+
         bootstrap.Modal.getInstance(document.getElementById('editCoinsModal')).hide();
         await fetchPeople();
         renderPeoplePoints();
         showToast('Coins updated successfully', 'success');
-      } catch (e) {
+      } catch {
         showToast('Failed to update coins', 'danger');
       }
     });
   }
-  
+
   // Task coin form
   const taskPointsForm = document.getElementById('taskPointsForm');
   if (taskPointsForm) {
     taskPointsForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
       const patternInput = document.getElementById('taskPatternName');
       const pattern = patternInput ? patternInput.value.trim() : '';
       const points = parseInt(document.getElementById('taskPatternPoints').value);
-      
+
       if (!pattern || !points) return;
-      
+
       taskPointsRules.push({ pattern, points });
       await saveTaskPointsRules();
       renderTaskPointsRules();
@@ -4091,49 +3980,49 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Task coin rule added', 'success');
     });
   }
-  
+
   // Apply task coin button
   const applyTaskPointsBtn = document.getElementById('applyTaskPointsBtn');
   if (applyTaskPointsBtn) {
     applyTaskPointsBtn.addEventListener('click', applyTaskPointsRules);
   }
-  
+
   // Gift coins form
   const giftPointsForm = document.getElementById('giftPointsForm');
   if (giftPointsForm) {
     giftPointsForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
       const personId = parseInt(document.getElementById('giftPersonSelect').value);
       const points = parseInt(document.getElementById('giftPointsAmount').value);
       const reason = document.getElementById('giftPointsReason').value.trim();
-      
+
       if (!personId || !points) return;
-      
+
       try {
         const person = peopleCache.find(p => p.id === personId);
         if (!person) {
           showToast('Person not found', 'danger');
           return;
         }
-        
+
         const newTotal = (person.points || 0) + points;
-        
+
         await authFetch('/api/settings', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ 
+          body: JSON.stringify({
             _updatePersonCoins: { personId, points: newTotal },
             _giftReason: reason || 'Gift'
           })
         });
-        
+
         await fetchPeople();
         renderPeoplePoints();
         populateGiftPersonSelect();
         giftPointsForm.reset();
         showToast(`Gifted ${points} coins to ${person.name}`, 'success');
-      } catch (e) {
+      } catch {
         showToast('Failed to gift coins', 'danger');
       }
     });

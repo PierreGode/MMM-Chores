@@ -24,7 +24,7 @@ let openaiLoaded = true;
 let OpenAI;
 try {
   OpenAI = require("openai").OpenAI;
-} catch (err) {
+} catch {
   openaiLoaded = false;
 }
 
@@ -76,7 +76,7 @@ let coinStore = {
   redemptions: [],
   peopleCoins: {}
 };
-let sessions = {};
+const sessions = {};
 const SESSION_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
 let legacyCoinState = null;
 
@@ -608,7 +608,9 @@ function sanitizeGeneralSettingsForSave() {
 function buildGeneralDataSnapshot() {
   return {
     tasks,
-    people: people.map(({ points, ...rest }) => ({ ...rest })),
+    people: people.map(person => Object.fromEntries(
+      Object.entries(person).filter(([key]) => key !== "points")
+    )),
     analyticsBoards,
     settings: sanitizeGeneralSettingsForSave()
   };
@@ -1247,7 +1249,7 @@ module.exports = NodeHelper.create({
   },
 
   async handleVoiceCommand(payload) {
-    const { transcript, people: currentPeople, tasks: currentTasks } = payload;
+    const { transcript } = payload;
 
     if (!this.config || !this.config.openaiApiKey) {
       Log.warn("MMM-Chores: Voice commands require OpenAI API key");
@@ -1330,7 +1332,6 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
 
   async executeVoiceAction(intent, context) {
     const { action, params, response } = intent;
-    let actionPayload = null;
 
     switch (action) {
       case "list_tasks": {
@@ -2330,7 +2331,7 @@ Task Rules (Points): ${taskRulesSummary || "none"}.`;
           }
         ];
 
-        let completion = await client.chat.completions.create({
+        const completion = await client.chat.completions.create({
           model: "gpt-4o-mini",
           messages,
           tools,

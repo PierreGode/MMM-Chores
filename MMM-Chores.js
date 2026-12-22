@@ -301,7 +301,7 @@ Module.register("MMM-Chores", {
         chartType = "pie";
         const labels = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
         const arr = [0,0,0,0,0,0,0];
-        filteredTasks(t => true).forEach(t => {
+        filteredTasks(() => true).forEach(t => {
           const idx = (new Date(t.date).getDay() + 6) % 7;
           arr[idx]++;
         });
@@ -577,13 +577,13 @@ Module.register("MMM-Chores", {
       const volume = Number.isFinite(cfg.volume) ? cfg.volume : 0.7;
       const utterance = new SpeechSynthesisUtterance(text);
       const config = this.config.voiceAssistant;
-      
+
       if (config.ttsVoice && config.ttsVoice !== 'default') {
         const voices = window.speechSynthesis.getVoices();
         const voice = voices.find(v => v.name === config.ttsVoice);
         if (voice) utterance.voice = voice;
       }
-      
+
       utterance.rate = config.ttsRate || 1.0;
       utterance.pitch = config.ttsPitch || 1.0;
       utterance.lang = this.resolveVoiceLocale(config.language);
@@ -600,7 +600,7 @@ Module.register("MMM-Chores", {
       utterance.onend = () => {
         // No auto-restart of listening. User must press mic button.
       };
-      
+
       // Small delay to allow mic to fully close and audio context to settle
       setTimeout(() => {
         window.speechSynthesis.speak(utterance);
@@ -632,14 +632,14 @@ Module.register("MMM-Chores", {
       assignedEl.className = "xsmall dimmed";
       assignedEl.style.marginLeft = "6px";
       let html = ` — ${p ? p.name : ""}`;
-      
+
       // Show coins if the coin system is active and the mirror toggle allows it; otherwise show level info
       if (this.config.usePointSystem) {
         if (this.config.showCoinsOnMirror !== false){
           if (this.config.groupPerUserOnMirror == false && p) {
             const coins = p.points || 0;
             html += ` <span class="coin-badge">🪙${coins}</span>`;
-          } 
+          }
           if (this.config.groupPerUserOnMirror == true && task.points) {
             const yield_coins = task.points || 0;
             html += ` <span class="coin-badge">🪙${yield_coins}</span>`;
@@ -654,7 +654,7 @@ Module.register("MMM-Chores", {
           html += ` <span class="lvl-badge">lvl${p.level}</span>`;
         }
       }
-      
+
       assignedEl.innerHTML = html;
       li.appendChild(assignedEl);
     }
@@ -664,10 +664,10 @@ Module.register("MMM-Chores", {
 
   renderGrouped(visible) {
     const container = document.createElement("div");
-    
+
     // Group tasks by assignedTo
     const grouped = new Map();
-    
+
     // Initialize all people first (so even those with no tasks appear)
     this.people.forEach(person => {
       grouped.set(person.id, {
@@ -701,12 +701,12 @@ Module.register("MMM-Chores", {
         header.className = "small bright";
         header.style.marginTop = "8px";
         let headerText = group.person.name;
-        
+
         if (this.config.usePointSystem && this.config.showCoinsOnMirror !== false) {
           const currentCoins = group.person.points || 0;
           headerText += ` 🪙${currentCoins}`;
         }
-        
+
         header.textContent = headerText;
         container.appendChild(header);
 
@@ -733,7 +733,7 @@ Module.register("MMM-Chores", {
 
   renderFlat(visible) {
     const container = document.createElement("div");
-    
+
     const ul = document.createElement("ul");
     ul.className = "normal";
 
@@ -752,7 +752,7 @@ Module.register("MMM-Chores", {
     if (this.config.voiceAssistant && this.config.voiceAssistant.enabled) {
       const voiceControls = document.createElement("div");
       voiceControls.className = "voice-controls";
-      
+
       const micButton = document.createElement("button");
       micButton.className = `voice-mic-button ${this.isListening ? "listening" : ""}`;
       micButton.innerHTML = this.isListening ? "🎙️ Listening..." : "🎤 Voice";
