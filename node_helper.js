@@ -1,7 +1,6 @@
 const Log        = require("logger");
 const NodeHelper = require("node_helper");
 const express    = require("express");
-const bodyParser = require("body-parser");
 const path       = require("path");
 const fs         = require("fs");
 const https      = require("https");
@@ -1721,7 +1720,7 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
     const self = this;
     const app  = express();
 
-    app.use(bodyParser.json());
+    app.use(express.json());
     app.use(express.static(path.join(__dirname, "public")));
     app.use("/img", express.static(path.join(__dirname, "img")));
     app.use("/MMM-Chores/img", express.static(path.join(__dirname, "img")));
