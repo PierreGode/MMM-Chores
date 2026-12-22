@@ -219,7 +219,7 @@
           <p class="text-muted" id="coinsSystemDisabledDescription">
             The coin-based reward system is currently disabled. You're using the traditional level system.
           </p>
-          <button class="btn btn-primary" onclick="openSettingsToRewardSystem()" id="coinsSystemDisabledButton">
+          <button class="btn btn-primary" id="coinsSystemDisabledButton">
             <i class="bi bi-gear me-2"></i><span id="coinsSystemDisabledButtonText">Enable Coins System in Settings</span>
           </button>
           <div class="mt-3">
@@ -275,7 +275,7 @@
               </div>
             </div>
           </div>
-          
+
           <div class="row g-4 mt-2">
             <div class="col-12">
               <div class="alert alert-info" id="rewardsTip">
@@ -361,7 +361,7 @@
             </div>
           </div>
           <div id="settingsForm" class="d-none" autocomplete="off">
-            
+
             <!-- Reward System Selection -->
             <div class="card mb-4">
               <div class="card-header">
@@ -374,7 +374,7 @@
                   <i class="bi bi-info-circle me-2"></i>
                   <span data-i18n="rewardSystemInfo">Choose how rewards and progress are calculated. You can switch between systems at any time.</span>
                 </div>
-                
+
                 <div class="row">
                   <div class="col-md-6">
                     <div class="card reward-system-card" id="levelSystemCard">
@@ -395,7 +395,7 @@
                       </div>
                     </div>
                   </div>
-                  
+
                   <div class="col-md-6">
                     <div class="card reward-system-card" id="coinSystemCard">
                       <div class="card-body text-center">
@@ -423,7 +423,7 @@
                     <label class="form-check-label" for="disableRewardSystem" data-i18n="disableRewardSystemLabel"> Disable Reward System</label>
                   </div>
                 </div>
-                
+
                 <div id="migrationWarning" class="alert alert-warning d-none mt-3">
                   <i class="bi bi-exclamation-triangle me-2"></i>
                   <strong data-i18n="migrationWarning">Migration Notice: Switching to the coins system will recalculate balances based on your completed tasks. You can switch back to the level system anytime without losing data.</strong>
@@ -571,7 +571,7 @@
                     <ul id="userRewardList" class="list-group"></ul>
                   </div>
                 </div>
-                
+
                 <!-- Rewards Management -->
                 <div class="border-top pt-3">
                   <h6 class="mb-3">
@@ -611,7 +611,7 @@
                     <ul id="rewardsList" class="list-group"></ul>
                   </div>
                 </div>
-                
+
                 <!-- Task Coin Assignment -->
                 <div class="border-top pt-3 mt-3">
                   <h6 class="mb-3">
@@ -641,7 +641,7 @@
                     <i class="bi bi-check-circle me-1"></i><span id="applyTaskPointsText" data-i18n="taskPointsApplyButton">Apply Rules to Existing Tasks</span>
                   </button>
                 </div>
-                
+
                 <!-- Gift Coins -->
                 <div class="border-top pt-3 mt-3">
                   <h6 class="mb-3">
@@ -688,7 +688,7 @@
                       <label class="form-check-label" for="settingsUseAI" data-i18n="useAiLabel">Use AI features</label>
                     </div>
                   </div>
-                  
+
                   <div id="aiSettingsContainer" class="col-12">
                     <div class="row gy-3">
                       <div class="col-12">

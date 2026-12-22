@@ -1,5 +1,6 @@
-# Ignore the generated data file
+# Ignore generated data files and backups
 data.json
 rewards.json
+*.bak
 # Ignore node_modules
 node_modules
