@@ -34,6 +34,11 @@
       "default": false,
       "description": "Show unfinished overdue tasks"
     },
+    "hideCompletedFromPreviousDays": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide tasks completed before today from the admin interface"
+    },
     "dateFormatting": {
       "type": "string",
       "default": "yyyy-mm-dd",

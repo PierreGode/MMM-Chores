@@ -11,6 +11,7 @@ const calendarDate = new Date();
 let localizedMonths = [];
 let localizedWeekdays = [];
 let levelingEnabled = true;
+let hideCompletedFromPreviousDays = false;
 let taskSortable = null;
 let settingsMode = 'unlocked';
 let settingsChanged = false;
@@ -233,7 +234,7 @@ function initSettingsForm(settings) {
     // Hide unrelated sections for regular users
     [
       'levelSystemCard', 'coinSystemCard', 'levelSettings', 'coinSettings', 'settingsShowPast',
-      'settingsShowAnalytics', 'settingsShowRedeemedRewards', 'settingsPushoverEnable',
+      'settingsHideCompletedFromPreviousDays', 'settingsShowAnalytics', 'settingsShowRedeemedRewards', 'settingsPushoverEnable',
       'settingsReminderTime', 'settingsAutoUpdate', 'settingsTextSize', 'settingsDateFmt',
       'settingsShowCoinsOnMirror', 'maintenanceToolsCard', 'advancedFeaturesCard', 'notificationsCard'
     ].forEach(id => {
@@ -426,6 +427,7 @@ function initSettingsForm(settings) {
 
   // Other settings
   const showPast = document.getElementById('settingsShowPast');
+  const hideCompletedFromPreviousDaysChk = document.getElementById('settingsHideCompletedFromPreviousDays');
   const textSize = document.getElementById('settingsTextSize');
   const dateFmt = document.getElementById('settingsDateFmt');
   const useAI = document.getElementById('settingsUseAI');
@@ -494,6 +496,7 @@ function initSettingsForm(settings) {
   const runDataFixBtn = document.getElementById('runDataFixBtn');
   const dataFixStatus = document.getElementById('dataFixStatus');
 
+  if (hideCompletedFromPreviousDaysChk) hideCompletedFromPreviousDaysChk.checked = !!settings.hideCompletedFromPreviousDays;
   if (showPast) showPast.checked = !!settings.showPast;
   if (showRedeemedRewards) showRedeemedRewards.checked = settings.showRedeemedRewards !== false;
   if (textSize) textSize.value = settings.textMirrorSize || 'small';
@@ -621,6 +624,7 @@ function initSettingsForm(settings) {
 
     const newSettings = {
       useCoinSystem: coinSystemSelected,
+      hideCompletedFromPreviousDays: hideCompletedFromPreviousDaysChk ? hideCompletedFromPreviousDaysChk.checked : false,
       usePointSystem: coinSystemSelected,
       showPast: showPast ? showPast.checked : false,
       textMirrorSize: textSize ? textSize.value : 'small',
@@ -1389,6 +1393,10 @@ function setLanguage(lang) {
   if (logoutBtn) logoutBtn.title = t.logout || 'Logout';
   const showPastLbl = document.querySelector("label[for='settingsShowPast']");
   if (showPastLbl) showPastLbl.textContent = t.showPastLabel || 'Show past tasks';
+  const hideCompletedFromPreviousDaysLbl = document.querySelector("label[for='settingsHideCompletedFromPreviousDays']");
+  if (hideCompletedFromPreviousDaysLbl) {
+    hideCompletedFromPreviousDaysLbl.textContent = t.hideCompletedFromPreviousDaysLabel || 'Hide completed tasks from previous days in admin';
+  }
   const showAnalyticsLbl = document.querySelector("label[for='settingsShowAnalytics']");
   if (showAnalyticsLbl) showAnalyticsLbl.textContent = t.analyticsOnMirrorLabel || 'Analytics on mirror';
   const showRedeemedRewardsLbl = document.querySelector("label[for='settingsShowRedeemedRewards']");
@@ -1860,6 +1868,9 @@ async function applySettings(newSettings) {
   if (typeof newSettings.levelingEnabled === 'boolean') {
     levelingEnabled = newSettings.levelingEnabled;
   }
+  if (newSettings.hideCompletedFromPreviousDays !== undefined) {
+    hideCompletedFromPreviousDays = !!newSettings.hideCompletedFromPreviousDays;
+  }
   if (newSettings.useAI !== undefined) {
     const aiButton = document.getElementById('btnAiGenerate');
     if (aiButton) aiButton.style.display = newSettings.useAI === false ? 'none' : '';
@@ -2264,7 +2275,10 @@ function renderTasks() {
   list.innerHTML = "";
   const useCoinSystem = document.getElementById('useCoinSystem');
   const isCoinSystemActive = useCoinSystem && useCoinSystem.checked;
-  const activeTasks = tasksCache.filter(task => !task.deleted);
+  const activeTasks = filterVisibleAdminTasks(
+    tasksCache.filter(task => !task.deleted),
+    hideCompletedFromPreviousDays
+  );
 
   if (activeTasks.length === 0) {
     const li = document.createElement("li");

@@ -20,6 +20,7 @@ Module.register("MMM-Chores", {
     settings: "locked", // set to "unlocked" to enable settings popup or to a 6-digit PIN (e.g. "000000") to require a PIN
     showDays: 1,
     showPast: false,
+    hideCompletedFromPreviousDays: false,
     dateFormatting: "yyyy-mm-dd", // Standardformat, kan ändras i config
     textMirrorSize: "small",     // small, medium or large
     useAI: true,                  // hide AI features when false
