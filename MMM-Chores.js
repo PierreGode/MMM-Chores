@@ -83,6 +83,7 @@ Module.register("MMM-Chores", {
     this.tasks = [];
     this.allTasks = [];
     this.people = [];
+    this.rewards = [];
     this.redemptions = [];
     this.levelInfo = null;
     this.chartInstances = {};

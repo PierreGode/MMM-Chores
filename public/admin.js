@@ -1426,6 +1426,10 @@ function setLanguage(lang) {
   }
   const showPastLbl = document.querySelector("label[for='settingsShowPast']");
   if (showPastLbl) showPastLbl.textContent = t.showPastLabel || 'Show past tasks';
+  const showRewardsOnMirrorLbl = document.querySelector("label[for='settingsShowRewardsOnMirror']");
+  if (showRewardsOnMirrorLbl) {
+    showRewardsOnMirrorLbl.textContent = t.showRewardsOnMirrorLabel || 'Show rewards on mirror';
+  }
   const hideCompletedFromPreviousDaysLbl = document.querySelector("label[for='settingsHideCompletedFromPreviousDays']");
   if (hideCompletedFromPreviousDaysLbl) {
     hideCompletedFromPreviousDaysLbl.textContent = t.hideCompletedFromPreviousDaysLabel || 'Hide completed tasks from previous days in admin';

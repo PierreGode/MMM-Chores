@@ -1258,6 +1258,7 @@ module.exports = NodeHelper.create({
         textMirrorSize: previousSettings.textMirrorSize ?? payload.textMirrorSize,
         showPast: previousSettings.showPast ?? payload.showPast,
         hideCompletedFromPreviousDays: previousSettings.hideCompletedFromPreviousDays ?? payload.hideCompletedFromPreviousDays ?? false,
+        showRewardsOnMirror: previousSettings.showRewardsOnMirror ?? payload.showRewardsOnMirror ?? false,
         showAnalyticsOnMirror: previousSettings.showAnalyticsOnMirror ?? payload.showAnalyticsOnMirror,
         groupPerUserOnMirror: previousSettings.groupPerUserOnMirror ?? payload.groupPerUserOnMirror ?? false,
         useAI: previousSettings.useAI ?? payload.useAI,
