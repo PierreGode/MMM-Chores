@@ -936,8 +936,8 @@ function createRecurringInstanceFromTask(templateTask, date) {
  *
  * DELETED TASKS:
  *   Deleted tasks are part of the series here. If the latest occurrence is on or after
- *   today, deleted or not, nothing is created. If the latest occurrence is deleted, the
- *   series has ended.
+ *   today, deleted or not, nothing is created. If every task on the latest date is
+ *   deleted, the series has ended.
  *
  * THE DUPLICATE PREVENTION LOGIC:
  *   The dateSet check at line 994 is what prevents duplicates:
@@ -992,7 +992,11 @@ function ensureRecurringInstancesUpToToday() {
     if (!seriesTasks.length) return;
 
     const dateSet = new Set(seriesTasks.map(t => t.date));
-    const lastTask = seriesTasks[seriesTasks.length - 1];
+    // The latest date can have both a deleted and a live task. The live one counts, so
+    // deleting a duplicate doesn't end the series.
+    const lastDate = seriesTasks[seriesTasks.length - 1].date;
+    const lastDateTasks = seriesTasks.filter(task => task.date === lastDate);
+    const lastTask = lastDateTasks.find(task => !task.deleted) || lastDateTasks[0];
     if (!lastTask || !lastTask.date) return;
     // If there is up to today (deleted or not), we consider that the recurrence is ensured
     if (lastTask.date >= today) return;
