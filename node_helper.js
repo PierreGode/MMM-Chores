@@ -14,6 +14,7 @@ const {
   hasRecurringInstance,
   isRecurringDateAllowed
 } = require("./lib/recurring");
+const { getShowRewardsOnMirror } = require("./lib/rewards");
 
 let LANGUAGES = {};
 try {
@@ -837,6 +838,7 @@ async function broadcastTasks(helper) {
   helper.sendSocketNotification("LEVEL_INFO", getLevelInfo(helper.config || {}));
   helper.sendSocketNotification("PEOPLE_UPDATE", people);
   helper.sendSocketNotification("REDEMPTIONS_UPDATE", coinStore.redemptions || []);
+  helper.sendSocketNotification("REWARDS_UPDATE", (coinStore.rewards || []).filter(r => r.active !== false));
   const ok = saveData();
   Log.log(`broadcastTasks: saveData returned ${ok}`);
   return ok;
@@ -1257,6 +1259,7 @@ module.exports = NodeHelper.create({
         textMirrorSize: previousSettings.textMirrorSize ?? payload.textMirrorSize,
         showPast: previousSettings.showPast ?? payload.showPast,
         hideCompletedFromPreviousDays: previousSettings.hideCompletedFromPreviousDays ?? payload.hideCompletedFromPreviousDays ?? false,
+        showRewardsOnMirror: getShowRewardsOnMirror(previousSettings, payload),
         showAnalyticsOnMirror: previousSettings.showAnalyticsOnMirror ?? payload.showAnalyticsOnMirror,
         groupPerUserOnMirror: previousSettings.groupPerUserOnMirror ?? payload.groupPerUserOnMirror ?? false,
         useAI: previousSettings.useAI ?? payload.useAI,
@@ -2518,6 +2521,7 @@ Task Rules (Points): ${taskRulesSummary || "none"}.`;
 
       coinStore.rewards.push(newReward);
       saveData();
+      self.sendSocketNotification("REWARDS_UPDATE", coinStore.rewards.filter(r => r.active !== false));
       res.status(201).json(newReward);
     });
 
@@ -2533,6 +2537,7 @@ Task Rules (Points): ${taskRulesSummary || "none"}.`;
       });
 
       saveData();
+      self.sendSocketNotification("REWARDS_UPDATE", coinStore.rewards.filter(r => r.active !== false));
       res.json(reward);
     });
 
@@ -2540,6 +2545,7 @@ Task Rules (Points): ${taskRulesSummary || "none"}.`;
       const id = parseInt(req.params.id, 10);
       coinStore.rewards = coinStore.rewards.filter(r => r.id !== id);
       saveData();
+      self.sendSocketNotification("REWARDS_UPDATE", coinStore.rewards.filter(r => r.active !== false));
       res.json({ success: true });
     });
 

@@ -408,6 +408,12 @@ function initSettingsForm(settings) {
       }
     }
 
+    // Show/hide rewards list toggle based on system (as on page load)
+    const showRewardsOnMirrorContainer = document.getElementById('settingsShowRewardsOnMirrorContainer');
+    if (showRewardsOnMirrorContainer) {
+      showRewardsOnMirrorContainer.style.display = system === 'coins' ? '' : 'none';
+    }
+
     // Show/hide level badge toggle based on system
     const showLevelContainer = document.getElementById('settingsShowLevelOnMirrorContainer');
     if (showLevelContainer) {
@@ -436,6 +442,8 @@ function initSettingsForm(settings) {
   const showAnalytics = document.getElementById('settingsShowAnalytics');
   const showRewardsTab = document.getElementById('settingsShowRewardsTab');
   const showRewardsTabContainer = document.getElementById('settingsShowRewardsTabContainer');
+  const showRewardsOnMirror = document.getElementById('settingsShowRewardsOnMirror');
+  const showRewardsOnMirrorContainer = document.getElementById('settingsShowRewardsOnMirrorContainer');
   const showCoinsOnMirror = document.getElementById('settingsShowCoinsOnMirror');
   const showCoinsOnMirrorContainer = document.getElementById('settingsShowCoinsOnMirrorContainer');
   const showLevelOnMirror = document.getElementById('settingsShowLevelOnMirror');
@@ -506,6 +514,7 @@ function initSettingsForm(settings) {
   if (useAI) useAI.checked = settings.useAI !== false;
   if (showAnalytics) showAnalytics.checked = !!settings.showAnalyticsOnMirror;
   if (showRewardsTab) showRewardsTab.checked = settings.showRewardsTab !== false;
+  if (showRewardsOnMirror) showRewardsOnMirror.checked = !!settings.showRewardsOnMirror;
   if (showCoinsOnMirror) showCoinsOnMirror.checked = settings.showCoinsOnMirror !== false;
   if (showLevelOnMirror) showLevelOnMirror.checked = settings.showLevelOnMirror !== false;
   if (groupPerUserOnMirror) groupPerUserOnMirror.checked = !!settings.groupPerUserOnMirror;
@@ -530,6 +539,14 @@ function initSettingsForm(settings) {
       showRewardsTabContainer.style.display = '';
     } else {
       showRewardsTabContainer.style.display = 'none';
+    }
+  }
+
+  if (showRewardsOnMirrorContainer) {
+    if (currentSystem === 'coins') {
+      showRewardsOnMirrorContainer.style.display = '';
+    } else {
+      showRewardsOnMirrorContainer.style.display = 'none';
     }
   }
 
@@ -637,6 +654,7 @@ function initSettingsForm(settings) {
       showCoinsOnMirror: showCoinsOnMirror ? showCoinsOnMirror.checked : true,
       showLevelOnMirror: showLevelOnMirror ? showLevelOnMirror.checked : true,
       showRedeemedRewards: showRedeemedRewards ? showRedeemedRewards.checked : true,
+      showRewardsOnMirror: showRewardsOnMirror ? showRewardsOnMirror.checked : false,
       groupPerUserOnMirror: groupPerUserOnMirror ? groupPerUserOnMirror.checked : false,
       levelingEnabled: levelingEnabledValue,
       autoUpdate: autoUpdate ? autoUpdate.checked : false,
@@ -1408,6 +1426,10 @@ function setLanguage(lang) {
   }
   const showPastLbl = document.querySelector("label[for='settingsShowPast']");
   if (showPastLbl) showPastLbl.textContent = t.showPastLabel || 'Show past tasks';
+  const showRewardsOnMirrorLbl = document.querySelector("label[for='settingsShowRewardsOnMirror']");
+  if (showRewardsOnMirrorLbl) {
+    showRewardsOnMirrorLbl.textContent = t.showRewardsOnMirrorLabel || 'Show rewards on mirror';
+  }
   const hideCompletedFromPreviousDaysLbl = document.querySelector("label[for='settingsHideCompletedFromPreviousDays']");
   if (hideCompletedFromPreviousDaysLbl) {
     hideCompletedFromPreviousDaysLbl.textContent = t.hideCompletedFromPreviousDaysLabel || 'Hide completed tasks from previous days in admin';

@@ -36,6 +36,7 @@ Module.register("MMM-Chores", {
     showCoinsOnMirror: true,      // display coin balances next to assignees when coin system is active
     showLevelOnMirror: true,      // display level badge next to assignees when level system is active
     showRedeemedRewards: true,    // display redeemed rewards on mirror above chores when coin system is active
+    showRewardsOnMirror: false,   // display reward catalogue (name + cost) at the top of the mirror
     usePointSystem: false,        // use point system instead of level system
     groupPerUserOnMirror: false,  // group tasks by user on mirror instead of showing a single list (only applies when showLevelOnMirror is false)
     leveling: {
@@ -82,6 +83,7 @@ Module.register("MMM-Chores", {
     this.tasks = [];
     this.allTasks = [];
     this.people = [];
+    this.rewards = [];
     this.redemptions = [];
     this.levelInfo = null;
     this.chartInstances = {};
@@ -100,12 +102,11 @@ Module.register("MMM-Chores", {
   },
 
   getScripts() {
+    const scripts = ["lib/rewards.js"];
     if (this.config.showAnalyticsOnMirror) {
-      return [
-        "https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"
-      ];
+      scripts.push("https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js");
     }
-    return [];
+    return scripts;
   },
 
   scheduleUpdate() {
@@ -129,6 +130,10 @@ Module.register("MMM-Chores", {
     }
     if (notification === "REDEMPTIONS_UPDATE") {
       this.redemptions = Array.isArray(payload) ? payload : [];
+      this.updateDom();
+    }
+    if (notification === "REWARDS_UPDATE") {
+      this.rewards = Array.isArray(payload) ? payload : [];
       this.updateDom();
     }
     if (notification === "PEOPLE_UPDATE") {
@@ -786,6 +791,34 @@ Module.register("MMM-Chores", {
       note.className = "small bright";
       note.innerHTML = this.titleChangeMessage;
       wrapper.appendChild(note);
+    }
+
+    // Reward catalogue — shown above everything else when enabled
+    if (this.config.usePointSystem && this.config.showRewardsOnMirror) {
+      const catalogueRewards = MMRewards.getVisibleRewards(this.rewards);
+      if (catalogueRewards.length) {
+        const catalogueWrap = document.createElement("div");
+        catalogueWrap.className = "rewards-catalogue";
+
+        catalogueRewards.sort((a, b) => a.pointCost - b.pointCost).forEach(reward => {
+          const item = document.createElement("span");
+          item.className = `rewards-catalogue-item ${this.config.textMirrorSize}`;
+          const cost = document.createElement("span");
+          cost.className = "coin-badge";
+          cost.textContent = reward.pointCost + " 🪙";
+
+          item.appendChild(cost);
+          item.appendChild(document.createTextNode(" " + reward.name));
+          catalogueWrap.appendChild(item);
+        });
+
+        wrapper.appendChild(catalogueWrap);
+
+        const divider = document.createElement("hr");
+        divider.className = "redemptions-divider";
+        divider.style.margin = "8px 0";
+        wrapper.appendChild(divider);
+      }
     }
 
     const showRedeemed = this.config.usePointSystem && this.config.showRedeemedRewards !== false;

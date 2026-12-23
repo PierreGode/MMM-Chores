@@ -79,6 +79,7 @@ const LANGUAGES = {
     hideCompletedFromPreviousDaysLabel: "Hide completed tasks from previous days in admin",
     analyticsOnMirrorLabel: "Analytics on mirror",
     showRedeemedRewardsLabel: "Show redeemed rewards on mirror",
+    showRewardsOnMirrorLabel: "Show available rewards on mirror",
     notificationsTitle: "Notifications",
     useAiLabel: "Use AI features",
     chatbotToggleLabel: "Enable AI chatbot in admin",
@@ -144,7 +145,7 @@ const LANGUAGES = {
     loginPassword: "Password",
     loginButton: "Login",
     loginError: "Login failed",
-    
+
     // Settings Modal - Reward System
     rewardSystemTitle: "Reward System",
     rewardSystemInfo: "Choose how rewards and progress are calculated. You can switch between systems at any time.",
@@ -156,20 +157,20 @@ const LANGUAGES = {
     newFeatureBadge: "New Feature",
     migrationWarning: "Migration Notice: Switching to the coins system will recalculate balances based on your completed tasks. You can switch back to the level system anytime without losing data.",
     disableRewardSystemLabel: "Disable Reward System",
-    
+
     // Settings Modal - Display
     displaySettingsTitle: "Display Settings",
     showRewardsTabLabel: "Show Rewards tab",
     showCoinsOnMirrorLabel: "Show coins on mirror",
     showLevelOnMirrorLabel: "Show level on mirror",
-    
+
     // Settings Modal - Level System
     levelSystemSettingsTitle: "Level System Settings",
     configureLevelTitlesBtn: "Configure Level Titles & Rewards",
-    
+
     // Settings Modal - Coins System
     coinsSystemSettingsTitle: "Coins System Settings",
-    
+
     // Settings Modal - AI Features
     aiFeaturesTitle: "AI Features",
     aiAudioLabel: "Enable AI audio",
@@ -180,17 +181,17 @@ const LANGUAGES = {
     voiceFable: "Fable - Expressive",
     voiceOnyx: "Onyx - Deep male",
     voiceShimmer: "Shimmer - Warm female",
-    
+
     // Settings Modal - Advanced Features
     advancedFeaturesTitle: "Advanced Features",
-    
+
     // Settings Modal - Maintenance
     maintenanceToolsTitle: "Maintenance Tools",
     maintenanceToolsDesc: "Recurring chores stuck in the past? Run this temporary fixer to archive overdue duplicates and keep only upcoming tasks.",
     runDataFixBtn: "Run Temporary Data Fix",
 
     // New Rewards System
-    rewardsTitle: "Rewards Management", 
+    rewardsTitle: "Rewards Management",
     usePointSystemLabel: "Use Coin System",
     rewardName: "Reward name…",
     rewardPoints: "Coins",
@@ -349,6 +350,7 @@ const LANGUAGES = {
     hideCompletedFromPreviousDaysLabel: "Dölj färdiga uppgifter från tidigare dagar i admin",
     analyticsOnMirrorLabel: "Analys på spegeln",
     showRedeemedRewardsLabel: "Visa inlösta belöningar på spegeln",
+    showRewardsOnMirrorLabel: "Visa tillgängliga belöningar på spegeln",
     notificationsTitle: "Aviseringar",
     useAiLabel: "Använd AI-funktioner",
     textSizeLabel: "Textstorlek i spegeln",
@@ -397,7 +399,7 @@ const LANGUAGES = {
     loginPassword: "Lösenord",
     loginButton: "Logga in",
     loginError: "Inloggning misslyckades",
-    
+
     // Inställningar - Belöningssystem
     rewardSystemTitle: "Belöningssystem",
     rewardSystemInfo: "Välj hur belöningar och framsteg beräknas. Du kan byta system när som helst.",
@@ -409,13 +411,13 @@ const LANGUAGES = {
     newFeatureBadge: "Ny funktion",
     migrationWarning: "Migreringsnotis: Att byta till myntsystemet kommer att räkna om saldon baserat på dina slutförda uppgifter. Du kan byta tillbaka till nivåsystemet när som helst utan att förlora data.",
     disableRewardSystemLabel: "Inaktivera belöningssystem",
-    
+
     // Inställningar - Visning
     displaySettingsTitle: "Visningsinställningar",
     showRewardsTabLabel: "Visa fliken Belöningar",
     showCoinsOnMirrorLabel: "Visa mynt på spegeln",
     showLevelOnMirrorLabel: "Visa nivå på spegeln",
-    
+
     // AI Chatbot
     chatbotToggleLabel: "Aktivera AI-chatbot i admin",
     chatbotToggleHelp: "Visa en chattruta med text- och mikrofonstöd på instrumentpanelen.",
@@ -434,14 +436,14 @@ const LANGUAGES = {
     aiChatWorking: "Tänker...",
     aiChatReady: "Redo",
     aiChatNoReply: "Inget svar från AI.",
-    
+
     // Inställningar - Nivåsystem
     levelSystemSettingsTitle: "Inställningar för nivåsystem",
     configureLevelTitlesBtn: "Konfigurera nivåtitlar & belöningar",
-    
+
     // Inställningar - Myntsystem
     coinsSystemSettingsTitle: "Inställningar för myntsystem",
-    
+
     // Inställningar - AI-funktioner
     aiFeaturesTitle: "AI-funktioner",
     aiAudioLabel: "Aktivera AI-ljud",
@@ -452,10 +454,10 @@ const LANGUAGES = {
     voiceFable: "Fable - Uttrycksfull",
     voiceOnyx: "Onyx - Djup manlig",
     voiceShimmer: "Shimmer - Varm kvinna",
-    
+
     // Inställningar - Avancerade funktioner
     advancedFeaturesTitle: "Avancerade funktioner",
-    
+
     // Inställningar - Underhåll
     maintenanceToolsTitle: "Underhållsverktyg",
     maintenanceToolsDesc: "Återkommande sysslor fast i det förflutna? Kör denna tillfälliga fixare för att arkivera förfallna dubbletter och behålla endast kommande uppgifter.",
@@ -674,13 +676,14 @@ const LANGUAGES = {
     newFeatureBadge: "Nouvelle fonctionnalité",
     disableRewardSystemLabel: "Désactiver le système de récompenses",
     migrationWarning: "Avis de migration : Passer au système de pièces recalculera les soldes en fonction de vos tâches terminées. Vous pouvez revenir au système de niveaux à tout moment sans perdre de données.",
-    
+
     // Paramètres - Affichage
     displaySettingsTitle: "Paramètres d'affichage",
     showRewardsTabLabel: "Afficher l'onglet Récompenses",
+    showRewardsOnMirrorLabel: "Afficher les récompenses disponibles sur le miroir",
     showCoinsOnMirrorLabel: "Afficher les pièces sur le miroir",
     showLevelOnMirrorLabel: "Afficher le niveau sur le miroir",
-    
+
     // Chatbot IA
     chatbotToggleLabel: "Activer le chatbot IA dans l'admin",
     chatbotToggleHelp: "Afficher une boîte de discussion avec support texte et microphone sur le tableau de bord.",
@@ -699,14 +702,14 @@ const LANGUAGES = {
     aiChatWorking: "Réfléchit...",
     aiChatReady: "Prêt",
     aiChatNoReply: "Pas de réponse de l'IA.",
-    
+
     // Paramètres - Système de niveaux
     levelSystemSettingsTitle: "Paramètres du système de niveaux",
     configureLevelTitlesBtn: "Configurer les titres de niveau et récompenses",
-    
+
     // Paramètres - Système de pièces
     coinsSystemSettingsTitle: "Paramètres du système de pièces",
-    
+
     // Paramètres - Fonctionnalités IA
     aiFeaturesTitle: "Fonctionnalités IA",
     aiAudioLabel: "Activer l'audio IA",
@@ -717,10 +720,10 @@ const LANGUAGES = {
     voiceFable: "Fable - Expressif",
     voiceOnyx: "Onyx - Homme profond",
     voiceShimmer: "Shimmer - Femme chaleureuse",
-    
+
     // Paramètres - Fonctionnalités avancées
     advancedFeaturesTitle: "Fonctionnalités avancées",
-    
+
     // Paramètres - Maintenance
     maintenanceToolsTitle: "Outils de maintenance",
     maintenanceToolsDesc: "Des corvées récurrentes bloquées dans le passé ? Exécutez ce correctif temporaire pour archiver les doublons en retard et ne conserver que les tâches à venir.",
@@ -939,13 +942,14 @@ const LANGUAGES = {
     newFeatureBadge: "Nueva función",
     disableRewardSystemLabel: "Desactivar sistema de recompensas",
     migrationWarning: "Aviso de migración: Cambiar al sistema de monedas recalculará los saldos según tus tareas completadas. Puedes volver al sistema de niveles en cualquier momento sin perder datos.",
-    
+
     // Configuración - Pantalla
     displaySettingsTitle: "Configuración de pantalla",
     showRewardsTabLabel: "Mostrar pestaña de Recompensas",
+    showRewardsOnMirrorLabel: "Mostrar recompensas disponibles en el espejo",
     showLevelOnMirrorLabel: "Mostrar nivel en el espejo",
     showCoinsOnMirrorLabel: "Mostrar monedas en el espejo",
-    
+
     // Chatbot de IA
     chatbotToggleLabel: "Habilitar chatbot de IA en admin",
     chatbotToggleHelp: "Mostrar un cuadro de chat con soporte de texto y micrófono en el panel.",
@@ -964,14 +968,14 @@ const LANGUAGES = {
     aiChatWorking: "Pensando...",
     aiChatReady: "Listo",
     aiChatNoReply: "Sin respuesta de la IA.",
-    
+
     // Configuración - Sistema de niveles
     levelSystemSettingsTitle: "Configuración del sistema de niveles",
     configureLevelTitlesBtn: "Configurar títulos de nivel y recompensas",
-    
+
     // Configuración - Sistema de monedas
     coinsSystemSettingsTitle: "Configuración del sistema de monedas",
-    
+
     // Configuración - Funciones de IA
     aiFeaturesTitle: "Funciones de IA",
     aiAudioLabel: "Habilitar audio de IA",
@@ -982,10 +986,10 @@ const LANGUAGES = {
     voiceFable: "Fable - Expresivo",
     voiceOnyx: "Onyx - Hombre profundo",
     voiceShimmer: "Shimmer - Mujer cálida",
-    
+
     // Configuración - Funciones avanzadas
     advancedFeaturesTitle: "Funciones avanzadas",
-    
+
     // Configuración - Mantenimiento
     maintenanceToolsTitle: "Herramientas de mantenimiento",
     maintenanceToolsDesc: "¿Tareas recurrentes atascadas en el pasado? Ejecuta este corrector temporal para archivar duplicados vencidos y mantener solo las tareas futuras.",
@@ -1204,13 +1208,14 @@ const LANGUAGES = {
     disableRewardSystemLabel: "Belohnungssystem deaktivieren",
     newFeatureBadge: "Neue Funktion",
     migrationWarning: "Migrationshinweis: Der Wechsel zum Münzsystem berechnet die Salden basierend auf deinen erledigten Aufgaben neu. Du kannst jederzeit zum Levelsystem zurückkehren, ohne Daten zu verlieren.",
-    
+
     // Einstellungen - Anzeige
     displaySettingsTitle: "Anzeigeeinstellungen",
     showRewardsTabLabel: "Belohnungs-Tab anzeigen",
+    showRewardsOnMirrorLabel: "Verfügbare Belohnungen auf dem Spiegel anzeigen",
     showCoinsOnMirrorLabel: "Münzen auf dem Spiegel anzeigen",
     showLevelOnMirrorLabel: "Level auf dem Spiegel anzeigen",
-    
+
     // KI-Chatbot
     chatbotToggleLabel: "KI-Chatbot im Admin aktivieren",
     chatbotToggleHelp: "Zeige eine Chatbox mit Text- und Mikrofonunterstützung auf dem Dashboard.",
@@ -1229,14 +1234,14 @@ const LANGUAGES = {
     aiChatWorking: "Denken...",
     aiChatReady: "Bereit",
     aiChatNoReply: "Keine Antwort von der KI.",
-    
+
     // Einstellungen - Levelsystem
     levelSystemSettingsTitle: "Einstellungen für Levelsystem",
     configureLevelTitlesBtn: "Leveltitel & Belohnungen konfigurieren",
-    
+
     // Einstellungen - Münzsystem
     coinsSystemSettingsTitle: "Einstellungen für Münzsystem",
-    
+
     // Einstellungen - KI-Funktionen
     aiFeaturesTitle: "KI-Funktionen",
     aiAudioLabel: "KI-Audio aktivieren",
@@ -1247,10 +1252,10 @@ const LANGUAGES = {
     voiceFable: "Fable - Ausdrucksstark",
     voiceOnyx: "Onyx - Tiefer Mann",
     voiceShimmer: "Shimmer - Warme Frau",
-    
+
     // Einstellungen - Erweiterte Funktionen
     advancedFeaturesTitle: "Erweiterte Funktionen",
-    
+
     // Einstellungen - Wartung
     maintenanceToolsTitle: "Wartungswerkzeuge",
     maintenanceToolsDesc: "Wiederkehrende Aufgaben in der Vergangenheit stecken geblieben? Führe diesen temporären Fix aus, um überfällige Duplikate zu archivieren und nur kommende Aufgaben zu behalten.",
@@ -1468,13 +1473,14 @@ const LANGUAGES = {
     coinSystemDesc: "Guadagna monete per i compiti e spendile in premi personalizzati. Più flessibile e personalizzabile.",
     newFeatureBadge: "Nuova funzionalità",
     migrationWarning: "Avviso di migrazione: Passare al sistema a monete ricalcolerà i saldi in base ai tuoi compiti completati. Puoi tornare al sistema a livelli in qualsiasi momento senza perdere dati.",
-    
+
     // Impostazioni - Visualizzazione
     displaySettingsTitle: "Impostazioni di visualizzazione",
     showRewardsTabLabel: "Mostra scheda Ricompense",
+    showRewardsOnMirrorLabel: "Mostra ricompense disponibili sullo specchio",
     showCoinsOnMirrorLabel: "Mostra monete sullo specchio",
     showLevelOnMirrorLabel: "Mostra livello sullo specchio",
-    
+
     // Chatbot IA
     chatbotToggleLabel: "Abilita chatbot IA nell'admin",
     chatbotToggleHelp: "Mostra una casella di chat con supporto testo e microfono nella dashboard.",
@@ -1493,14 +1499,14 @@ const LANGUAGES = {
     aiChatWorking: "Pensando...",
     aiChatReady: "Pronto",
     aiChatNoReply: "Nessuna risposta dall'IA.",
-    
+
     // Impostazioni - Sistema a livelli
     levelSystemSettingsTitle: "Impostazioni sistema a livelli",
     configureLevelTitlesBtn: "Configura titoli di livello e ricompense",
-    
+
     // Impostazioni - Sistema a monete
     coinsSystemSettingsTitle: "Impostazioni sistema a monete",
-    
+
     // Impostazioni - Funzionalità IA
     aiFeaturesTitle: "Funzionalità IA",
     aiAudioLabel: "Abilita audio IA",
@@ -1511,10 +1517,10 @@ const LANGUAGES = {
     voiceFable: "Fable - Espressivo",
     voiceOnyx: "Onyx - Uomo profondo",
     voiceShimmer: "Shimmer - Donna calorosa",
-    
+
     // Impostazioni - Funzionalità avanzate
     advancedFeaturesTitle: "Funzionalità avanzate",
-    
+
     // Impostazioni - Manutenzione
     maintenanceToolsTitle: "Strumenti di manutenzione",
     maintenanceToolsDesc: "Faccende ricorrenti bloccate nel passato? Esegui questo correttore temporaneo per archiviare i duplicati scaduti e mantenere solo i compiti futuri.",
@@ -1732,13 +1738,14 @@ const LANGUAGES = {
     coinSystemDesc: "Verdien munten voor taken en geef ze uit aan aangepaste beloningen. Flexibeler en aanpasbaar.",
     newFeatureBadge: "Nieuwe functie",
     migrationWarning: "Migratiemelding: Overschakelen naar het muntensysteem herberekent saldi op basis van je voltooide taken. Je kunt op elk moment terugkeren naar het niveausysteem zonder gegevens te verliezen.",
-    
+
     // Instellingen - Weergave
     displaySettingsTitle: "Weergave-instellingen",
     showRewardsTabLabel: "Toon tabblad Beloningen",
+    showRewardsOnMirrorLabel: "Beschikbare beloningen op de spiegel tonen",
     showLevelOnMirrorLabel: "Toon niveau op spiegel",
     showCoinsOnMirrorLabel: "Toon munten op spiegel",
-    
+
     // AI-chatbot
     chatbotToggleLabel: "Schakel AI-chatbot in admin in",
     chatbotToggleHelp: "Toon een chatbox met tekst- en microfoonondersteuning op het dashboard.",
@@ -1757,14 +1764,14 @@ const LANGUAGES = {
     aiChatWorking: "Denken...",
     aiChatReady: "Klaar",
     aiChatNoReply: "Geen antwoord van AI.",
-    
+
     // Instellingen - Niveausysteem
     levelSystemSettingsTitle: "Instellingen niveausysteem",
     configureLevelTitlesBtn: "Configureer niveautitels & beloningen",
-    
+
     // Instellingen - Muntensysteem
     coinsSystemSettingsTitle: "Instellingen muntensysteem",
-    
+
     // Instellingen - AI-functies
     aiFeaturesTitle: "AI-functies",
     aiAudioLabel: "Schakel AI-audio in",
@@ -1775,10 +1782,10 @@ const LANGUAGES = {
     voiceFable: "Fable - Expressief",
     voiceOnyx: "Onyx - Diepe man",
     voiceShimmer: "Shimmer - Warme vrouw",
-    
+
     // Instellingen - Geavanceerde functies
     advancedFeaturesTitle: "Geavanceerde functies",
-    
+
     // Instellingen - Onderhoud
     maintenanceToolsTitle: "Onderhoudstools",
     maintenanceToolsDesc: "Terugkerende klusjes vast in het verleden? Voer deze tijdelijke oplossing uit om achterstallige duplicaten te archiveren en alleen toekomstige taken te behouden.",
@@ -1996,13 +2003,14 @@ const LANGUAGES = {
     coinSystemDesc: "Zarabiaj monety za zadania i wydawaj je na niestandardowe nagrody. Bardziej elastyczny i konfigurowalny.",
     newFeatureBadge: "Nowa funkcja",
     migrationWarning: "Uwaga dotycząca migracji: Przełączenie na system monet spowoduje przeliczenie sald na podstawie ukończonych zadań. Możesz wrócić do systemu poziomów w dowolnym momencie bez utraty danych.",
-    
+
     // Ustawienia - Wyświetlanie
     displaySettingsTitle: "Ustawienia wyświetlania",
     showRewardsTabLabel: "Pokaż kartę Nagrody",
+    showRewardsOnMirrorLabel: "Pokaż dostępne nagrody na lustrze",
     showLevelOnMirrorLabel: "Pokaż poziom na lustrze",
     showCoinsOnMirrorLabel: "Pokaż monety na lustrze",
-    
+
     // Chatbot AI
     chatbotToggleLabel: "Włącz chatbot AI w panelu admina",
     chatbotToggleHelp: "Pokaż okno czatu z obsługą tekstu i mikrofonu na pulpicie nawigacyjnym.",
@@ -2021,14 +2029,14 @@ const LANGUAGES = {
     aiChatWorking: "Myślenie...",
     aiChatReady: "Gotowy",
     aiChatNoReply: "Brak odpowiedzi od AI.",
-    
+
     // Ustawienia - System poziomów
     levelSystemSettingsTitle: "Ustawienia systemu poziomów",
     configureLevelTitlesBtn: "Konfiguruj tytuły poziomów i nagrody",
-    
+
     // Ustawienia - System monet
     coinsSystemSettingsTitle: "Ustawienia systemu monet",
-    
+
     // Ustawienia - Funkcje AI
     aiFeaturesTitle: "Funkcje AI",
     aiAudioLabel: "Włącz dźwięk AI",
@@ -2039,10 +2047,10 @@ const LANGUAGES = {
     voiceFable: "Fable - Wyrazisty",
     voiceOnyx: "Onyx - Głęboki mężczyzna",
     voiceShimmer: "Shimmer - Ciepła kobieta",
-    
+
     // Ustawienia - Funkcje zaawansowane
     advancedFeaturesTitle: "Funkcje zaawansowane",
-    
+
     // Ustawienia - Konserwacja
     maintenanceToolsTitle: "Narzędzia konserwacji",
     maintenanceToolsDesc: "Powtarzające się obowiązki utknęły w przeszłości? Uruchom tę tymczasową poprawkę, aby zarchiwizować zaległe duplikaty i zachować tylko nadchodzące zadania.",
@@ -2258,13 +2266,14 @@ const LANGUAGES = {
     coinSystemDesc: "通过任务赚取金币并将其用于自定义奖励。更加灵活和可定制。",
     newFeatureBadge: "新功能",
     migrationWarning: "迁移通知：切换到金币系统将根据您完成的任务重新计算余额。您可以随时切换回等级系统而不会丢失数据。",
-    
+
     // 设置 - 显示
     displaySettingsTitle: "显示设置",
     showRewardsTabLabel: "显示奖励标签",
+    showRewardsOnMirrorLabel: "在镜子上显示可用奖励",
     showCoinsOnMirrorLabel: "在镜子上显示金币",
     showLevelOnMirrorLabel: "在镜子上显示等级",
-    
+
     // AI 聊天机器人
     chatbotToggleLabel: "在管理后台启用 AI 聊天机器人",
     chatbotToggleHelp: "在仪表板上显示支持文本和麦克风的聊天框。",
@@ -2283,14 +2292,14 @@ const LANGUAGES = {
     aiChatWorking: "正在思考...",
     aiChatReady: "就绪",
     aiChatNoReply: "AI 没有回应。",
-    
+
     // 设置 - 等级系统
     levelSystemSettingsTitle: "等级系统设置",
     configureLevelTitlesBtn: "配置等级头衔和奖励",
-    
+
     // 设置 - 金币系统
     coinsSystemSettingsTitle: "金币系统设置",
-    
+
     // 设置 - AI 功能
     aiFeaturesTitle: "AI 功能",
     aiAudioLabel: "启用 AI 音频",
@@ -2301,10 +2310,10 @@ const LANGUAGES = {
     voiceFable: "Fable - 富有表现力",
     voiceOnyx: "Onyx - 深沉的男性",
     voiceShimmer: "Shimmer - 温暖的女性",
-    
+
     // 设置 - 高级功能
     advancedFeaturesTitle: "高级功能",
-    
+
     // 设置 - 维护
     maintenanceToolsTitle: "维护工具",
     maintenanceToolsDesc: "重复的家务卡在过去？运行此临时修复程序以归档过期的重复项并仅保留即将到来的任务。",
@@ -2520,13 +2529,14 @@ const LANGUAGES = {
     coinSystemDesc: "اربح عملات للمهام وأنفقها على مكافآت مخصصة. أكثر مرونة وقابلية للتخصيص.",
     newFeatureBadge: "ميزة جديدة",
     migrationWarning: "إشعار الترحيل: سيؤدي التبديل إلى نظام العملات إلى إعادة حساب الأرصدة بناءً على مهامك المكتملة. يمكنك العودة إلى نظام المستويات في أي وقت دون فقدان البيانات.",
-    
+
     // الإعدادات - العرض
     displaySettingsTitle: "إعدادات العرض",
     showRewardsTabLabel: "إظهار علامة تبويب المكافآت",
+    showRewardsOnMirrorLabel: "إظهار المكافآت المتاحة على المرآة",
     showCoinsOnMirrorLabel: "إظهار العملات على المرآة",
     showLevelOnMirrorLabel: "إظهار المستوى على المرآة",
-    
+
     // روبوت الدردشة بالذكاء الاصطناعي
     chatbotToggleLabel: "تمكين روبوت الدردشة بالذكاء الاصطناعي في المسؤول",
     chatbotToggleHelp: "إظهار مربع دردشة مع دعم النص والميكروفون على لوحة القيادة.",
@@ -2545,14 +2555,14 @@ const LANGUAGES = {
     aiChatWorking: "جاري التفكير...",
     aiChatReady: "جاهز",
     aiChatNoReply: "لا يوجد رد من الذكاء الاصطناعي.",
-    
+
     // الإعدادات - نظام المستويات
     levelSystemSettingsTitle: "إعدادات نظام المستويات",
     configureLevelTitlesBtn: "تكوين ألقاب المستويات والمكافآت",
-    
+
     // الإعدادات - نظام العملات
     coinsSystemSettingsTitle: "إعدادات نظام العملات",
-    
+
     // الإعدادات - ميزات الذكاء الاصطناعي
     aiFeaturesTitle: "ميزات الذكاء الاصطناعي",
     aiAudioLabel: "تمكين صوت الذكاء الاصطناعي",
@@ -2563,10 +2573,10 @@ const LANGUAGES = {
     voiceFable: "Fable - معبر",
     voiceOnyx: "Onyx - ذكر عميق",
     voiceShimmer: "Shimmer - أنثى دافئة",
-    
+
     // الإعدادات - ميزات متقدمة
     advancedFeaturesTitle: "ميزات متقدمة",
-    
+
     // الإعدادات - الصيانة
     maintenanceToolsTitle: "أدوات الصيانة",
     maintenanceToolsDesc: "الأعمال الروتينية المتكررة عالقة في الماضي؟ قم بتشغيل هذا الإصلاح المؤقت لأرشفة التكرارات المتأخرة والاحتفاظ بالمهام القادمة فقط.",
