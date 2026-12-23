@@ -2325,7 +2325,7 @@ function renderTasks() {
     return;
   }
 
-  const recurringTasks = activeTasks.filter(task => task.recurring && task.recurring !== 'none'); // only keep recurring entries
+  const recurringTasks = MMAdminTasks.getRecurringRootTasks(activeTasks);
   let visibleTasks = showTaskSeriesRootsOnly ? recurringTasks : activeTasks;
 
   if ((showMyTasksOnly || userPermission === 'regular') && currentPersonId) {
@@ -2390,37 +2390,19 @@ function renderTasks() {
       animation: 150,
       onEnd: async (evt) => {
         const activeSnapshot = tasksCache.filter(task => !task.deleted);
-        let reordered;
-        if (showTaskSeriesRootsOnly) {
-          const displayed = visibleTasks.slice();
-          const movedRoot = displayed.splice(evt.oldIndex, 1)[0];
-          displayed.splice(evt.newIndex, 0, movedRoot);
-          const grouped = activeSnapshot.reduce((map, task) => {
-            const seriesId = task.seriesId || task.id;
-            if (!map.has(seriesId)) map.set(seriesId, []);
-            map.get(seriesId).push(task);
-            return map;
-          }, new Map());
-          const seriesOrder = displayed.map(task => task.seriesId || task.id);
-          const usedSeries = new Set();
-          reordered = [];
-          seriesOrder.forEach(seriesId => {
-            const group = grouped.get(seriesId) || [];
-            group.forEach(item => reordered.push(item));
-            usedSeries.add(seriesId);
-          });
-          activeSnapshot.forEach(task => {
-            const seriesId = task.seriesId || task.id;
-            if (!usedSeries.has(seriesId)) {
-              reordered.push(task);
-              usedSeries.add(seriesId);
-            }
-          });
-        } else {
-          reordered = activeSnapshot.slice();
-          const moved = reordered.splice(evt.oldIndex, 1)[0];
-          reordered.splice(evt.newIndex, 0, moved);
-        }
+        const reordered = showTaskSeriesRootsOnly
+          ? MMAdminTasks.reorderRecurringTaskSeries(
+              activeSnapshot,
+              visibleTasks,
+              evt.oldIndex,
+              evt.newIndex
+            )
+          : MMAdminTasks.reorderTasksByVisibleRows(
+              activeSnapshot,
+              visibleTasks,
+              evt.oldIndex,
+              evt.newIndex
+            );
 
         let i = 0;
         tasksCache = tasksCache.map(task => task.deleted ? task : reordered[i++]);
