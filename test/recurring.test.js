@@ -2,10 +2,13 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 
 const {
+  endRecurringSeries,
   getLatestRecurringInstance,
   getNextDate,
+  getSeriesEndDate,
   getSeriesId,
-  hasRecurringInstance
+  hasRecurringInstance,
+  isRecurringDateAllowed
 } = require("../lib/recurring");
 
 test("getSeriesId prefers the recurring series id", () => {
@@ -94,4 +97,35 @@ test("getLatestRecurringInstance prefers a live task on a duplicated date", () =
 test("getLatestRecurringInstance ignores tasks without dates", () => {
   assert.equal(getLatestRecurringInstance([]), null);
   assert.equal(getLatestRecurringInstance([{ id: 11, seriesId: 4 }]), null);
+});
+
+test("series end date blocks occurrences after the endpoint", () => {
+  const task = { id: 11, seriesId: 4, seriesEndDate: "2026-06-13" };
+
+  assert.equal(getSeriesEndDate([task], task), "2026-06-13");
+  assert.equal(isRecurringDateAllowed([task], task, "2026-06-13"), true);
+  assert.equal(isRecurringDateAllowed([task], task, "2026-06-14"), false);
+});
+
+test("series end dates do not affect other recurring series", () => {
+  const tasks = [
+    { id: 11, seriesId: 4, seriesEndDate: "2026-06-13" },
+    { id: 21, seriesId: 5 }
+  ];
+
+  assert.equal(isRecurringDateAllowed(tasks, tasks[1], "2026-06-20"), true);
+});
+
+test("endRecurringSeries deletes the selected and future occurrences", () => {
+  const tasks = [
+    { id: 10, seriesId: 4, date: "2026-06-11" },
+    { id: 11, seriesId: 4, date: "2026-06-12" },
+    { id: 12, seriesId: 4, date: "2026-06-13" },
+    { id: 21, seriesId: 5, date: "2026-06-12" }
+  ];
+
+  assert.equal(endRecurringSeries(tasks, tasks[1]), true);
+  assert.deepEqual(tasks.map(task => task.deleted), [undefined, true, true, undefined]);
+  assert.equal(tasks[0].seriesEndDate, "2026-06-12");
+  assert.equal(tasks[3].seriesEndDate, undefined);
 });

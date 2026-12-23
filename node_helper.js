@@ -6,10 +6,13 @@ const fs         = require("fs");
 const https      = require("https");
 const { exec }   = require("child_process");
 const {
+  endRecurringSeries,
   getLatestRecurringInstance,
   getNextDate,
+  getSeriesEndDate,
   getSeriesId,
-  hasRecurringInstance
+  hasRecurringInstance,
+  isRecurringDateAllowed
 } = require("./lib/recurring");
 
 let LANGUAGES = {};
@@ -890,8 +893,13 @@ function createRecurringInstanceFromTask(templateTask, date) {
     Log.log(`createRecurringInstanceFromTask: Skipping duplicate series ${seriesId} on ${date}`);
     return null;
   }
+  if (!isRecurringDateAllowed(tasks, templateTask, date)) {
+    Log.log(`createRecurringInstanceFromTask: Series ${seriesId} ended before ${date}`);
+    return null;
+  }
 
   ensureTaskSeriesMetadata(templateTask);
+  const seriesEndDate = getSeriesEndDate(tasks, templateTask);
 
   const newTask = {
     id: generateTaskId(),
@@ -905,6 +913,7 @@ function createRecurringInstanceFromTask(templateTask, date) {
     seriesAnchor: templateTask.seriesAnchor
   };
 
+  if (seriesEndDate) newTask.seriesEndDate = seriesEndDate;
   if (templateTask.points !== undefined) {
     newTask.points = templateTask.points;
   }
@@ -995,10 +1004,8 @@ function ensureRecurringInstancesUpToToday() {
     const dateSet = new Set(seriesTasks.map(t => t.date));
     const lastTask = getLatestRecurringInstance(seriesTasks);
     if (!lastTask) return;
-    // If there is up to today (deleted or not), we consider that the recurrence is ensured
+    // A task on or after today, deleted or not, means this date is already represented.
     if (lastTask.date >= today) return;
-    // If the last task is deleted, no further recurrence is needed
-    if (lastTask.deleted) return;
 
     let candidateDate = lastTask.date;
     let safety = 0;
@@ -2049,8 +2056,14 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
       const task = tasks.find(t => t.id === id);
       if (!task) return res.status(404).json({ error: "Task not found" });
 
+      const stopSeries = normalizeBooleanInput(req.body?.stopSeries) === true;
       task.deleted = true;
-      Log.log("DELETE /api/tasks/" + id);
+
+      if (stopSeries && task.recurring && task.recurring !== "none") {
+        endRecurringSeries(tasks, task);
+      }
+
+      Log.log(`DELETE /api/tasks/${id}${stopSeries ? " (stop series)" : ""}`);
       const ok = await broadcastTasks(self);
       res.json({ success: ok });
     });
