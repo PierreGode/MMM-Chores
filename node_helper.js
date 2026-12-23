@@ -934,6 +934,11 @@ function createRecurringInstanceFromTask(templateTask, date) {
  *   4. Check if those dates already exist (prevent duplicates)
  *   5. Create missing instances
  *
+ * DELETED TASKS:
+ *   Deleted tasks are part of the series here. If the latest occurrence is on or after
+ *   today, deleted or not, nothing is created. If the latest occurrence is deleted, the
+ *   series has ended.
+ *
  * THE DUPLICATE PREVENTION LOGIC:
  *   The dateSet check at line 994 is what prevents duplicates:
  *     const dateSet = new Set(seriesTasks.map(t => t.date));
@@ -967,18 +972,32 @@ function ensureRecurringInstancesUpToToday() {
     seriesMap.get(seriesId).tasks.push(task);
   });
 
+  // Also push deleted tasks into the series so their dates appear in dateSet.
+  tasks.forEach(task => {
+    if (!task || !task.deleted) return;
+    if (!task.recurring || task.recurring === "none") return;
+    if (!task.date) return;
+    const seriesId = getSeriesId(task);
+    if (seriesMap.has(seriesId)) {
+      seriesMap.get(seriesId).tasks.push(task);
+    }
+  });
+
   let createdCount = 0;
 
   seriesMap.forEach(entry => {
     const seriesTasks = entry.tasks
-      .filter(task => task && !task.deleted && task.date)
+      .filter(task => task && task.date)
       .sort((a, b) => getSortableDateKey(a.date).localeCompare(getSortableDateKey(b.date)));
     if (!seriesTasks.length) return;
 
     const dateSet = new Set(seriesTasks.map(t => t.date));
     const lastTask = seriesTasks[seriesTasks.length - 1];
     if (!lastTask || !lastTask.date) return;
+    // If there is up to today (deleted or not), we consider that the recurrence is ensured
     if (lastTask.date >= today) return;
+    // If the last task is deleted, no further recurrence is needed
+    if (lastTask.deleted) return;
 
     let candidateDate = lastTask.date;
     let safety = 0;
