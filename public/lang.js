@@ -13,6 +13,8 @@ const LANGUAGES = {
     taskSeriesFilterEmpty: "No recurring template tasks are available",
     groupByPersonLabel: "Group by person",
     showMyTasksLabel: "Show only my tasks",
+    doneCutoffLabel: "Completed:",
+    doneCutoffOptions: { none: "No completed tasks", yesterday: "Since yesterday", last7: "Last 7 days", last14: "Last 14 days", last30: "Last 30 days", last90: "Last 90 days", all: "All time" },
     taskNamePlaceholder: "Task name…",
     taskRecurring: {
       none: "One time",
@@ -284,6 +286,8 @@ const LANGUAGES = {
     taskSeriesFilterEmpty: "Inga återkommande mallar att visa",
     groupByPersonLabel: "Gruppera efter person",
     showMyTasksLabel: "Visa bara mina uppgifter",
+    doneCutoffLabel: "Slutförda:",
+    doneCutoffOptions: { none: "Inga slutförda", yesterday: "Sedan igår", last7: "Senaste 7 dagarna", last14: "Senaste 14 dagarna", last30: "Senaste 30 dagarna", last90: "Senaste 90 dagarna", all: "Hela tiden" },
     taskNamePlaceholder: "Uppgiftsnamn…",
     taskRecurring: {
       none: "Engång",
@@ -557,6 +561,8 @@ const LANGUAGES = {
     taskSeriesFilterEmpty: "Aucune tâche récurrente d'origine à afficher",
     groupByPersonLabel: "Grouper par personne",
     showMyTasksLabel: "Afficher uniquement mes tâches",
+    doneCutoffLabel: "Terminées :",
+    doneCutoffOptions: { none: "Aucune tâche terminée", yesterday: "Depuis hier", last7: "7 derniers jours", last14: "14 derniers jours", last30: "30 derniers jours", last90: "90 derniers jours", all: "Depuis toujours" },
     taskNamePlaceholder: "Nom de la tâche…",
     taskRecurring: {
       none: "Unique",
@@ -823,6 +829,8 @@ const LANGUAGES = {
     taskSeriesFilterEmpty: "No hay tareas base recurrentes disponibles",
     groupByPersonLabel: "Agrupar por persona",
     showMyTasksLabel: "Mostrar solo mis tareas",
+    doneCutoffLabel: "Completadas:",
+    doneCutoffOptions: { none: "Ninguna completada", yesterday: "Desde ayer", last7: "Últimos 7 días", last14: "Últimos 14 días", last30: "Últimos 30 días", last90: "Últimos 90 días", all: "Todo el tiempo" },
     taskNamePlaceholder: "Nombre de tarea…",
     taskRecurring: {
       none: "Una vez",
@@ -1089,6 +1097,8 @@ const LANGUAGES = {
     taskSeriesFilterEmpty: "Keine wiederkehrenden Stammaufgaben verfügbar",
     groupByPersonLabel: "Nach Person gruppieren",
     showMyTasksLabel: "Nur meine Aufgaben anzeigen",
+    doneCutoffLabel: "Erledigt:",
+    doneCutoffOptions: { none: "Keine erledigten", yesterday: "Seit gestern", last7: "Letzte 7 Tage", last14: "Letzte 14 Tage", last30: "Letzte 30 Tage", last90: "Letzte 90 Tage", all: "Gesamter Zeitraum" },
     taskNamePlaceholder: "Aufgabenname…",
     taskRecurring: {
       none: "Einmalig",
@@ -1355,6 +1365,8 @@ const LANGUAGES = {
     taskSeriesFilterEmpty: "Nessuna attività ricorrente principale disponibile",
     groupByPersonLabel: "Raggruppa per persona",
     showMyTasksLabel: "Mostra solo i miei compiti",
+    doneCutoffLabel: "Completati:",
+    doneCutoffOptions: { none: "Nessun compito completato", yesterday: "Da ieri", last7: "Ultimi 7 giorni", last14: "Ultimi 14 giorni", last30: "Ultimi 30 giorni", last90: "Ultimi 90 giorni", all: "Tutto il periodo" },
     taskNamePlaceholder: "Nome del compito…",
     taskRecurring: {
       none: "Una tantum",
@@ -1620,6 +1632,8 @@ const LANGUAGES = {
     taskSeriesFilterEmpty: "Geen terugkerende hoofdtaken beschikbaar",
     groupByPersonLabel: "Groeperen op persoon",
     showMyTasksLabel: "Toon alleen mijn taken",
+    doneCutoffLabel: "Voltooid:",
+    doneCutoffOptions: { none: "Geen voltooide taken", yesterday: "Sinds gisteren", last7: "Laatste 7 dagen", last14: "Laatste 14 dagen", last30: "Laatste 30 dagen", last90: "Laatste 90 dagen", all: "Alle tijd" },
     taskNamePlaceholder: "Taaknaam…",
     taskRecurring: {
       none: "Eenmalig",
@@ -1885,6 +1899,8 @@ const LANGUAGES = {
     taskSeriesFilterEmpty: "Brak bazowych zadań cyklicznych do wyświetlenia",
     groupByPersonLabel: "Grupuj według osoby",
     showMyTasksLabel: "Pokaż tylko moje zadania",
+    doneCutoffLabel: "Ukończone:",
+    doneCutoffOptions: { none: "Brak ukończonych", yesterday: "Od wczoraj", last7: "Ostatnie 7 dni", last14: "Ostatnie 14 dni", last30: "Ostatnie 30 dni", last90: "Ostatnie 90 dni", all: "Cały czas" },
     taskNamePlaceholder: "Nazwa zadania…",
     taskRecurring: {
       none: "Jednorazowe",
@@ -2146,6 +2162,8 @@ const LANGUAGES = {
     taskTitle: "任务",
     taskDoneLabel: "已完成",
     taskPendingLabel: "待处理",
+    doneCutoffLabel: "已完成：",
+    doneCutoffOptions: { none: "不显示已完成任务", yesterday: "从昨天开始", last7: "最近 7 天", last14: "最近 14 天", last30: "最近 30 天", last90: "最近 90 天", all: "全部时间" },
     taskSeriesFilterLabel: "仅显示重复任务",
     taskSeriesFilterEmpty: "没有可显示的重复任务模板",
     taskNamePlaceholder: "任务名称…",
@@ -2409,6 +2427,8 @@ const LANGUAGES = {
     taskTitle: "المهام",
     taskDoneLabel: "منجز",
     taskPendingLabel: "قيد الانتظار",
+    doneCutoffLabel: "المكتملة:",
+    doneCutoffOptions: { none: "إخفاء المهام المكتملة", yesterday: "منذ الأمس", last7: "آخر 7 أيام", last14: "آخر 14 يوماً", last30: "آخر 30 يوماً", last90: "آخر 90 يوماً", all: "كل الوقت" },
     taskSeriesFilterLabel: "عرض المهام المتكررة فقط",
     taskSeriesFilterEmpty: "لا توجد مهام أساسية متكررة للعرض",
     taskNamePlaceholder: "اسم المهمة…",

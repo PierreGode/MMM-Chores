@@ -2,10 +2,44 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 
 const {
+  filterTasksByDoneCutoff,
   getRecurringRootTasks,
+  normalizeDoneCutoff,
   reorderRecurringTaskSeries,
   reorderTasksByVisibleRows
 } = require("../public/admin-tasks");
+
+test("normalizeDoneCutoff defaults to all time", () => {
+  assert.equal(normalizeDoneCutoff(null), "");
+  assert.equal(normalizeDoneCutoff("invalid"), "");
+  assert.equal(normalizeDoneCutoff("7"), "7");
+  assert.equal(normalizeDoneCutoff("none"), "none");
+});
+
+test("filterTasksByDoneCutoff uses local day boundaries", () => {
+  const now = new Date(2026, 11, 23, 10, 0);
+  const tasks = [
+    { id: 1, done: true, finished: new Date(2026, 11, 22, 1, 0).toISOString() },
+    { id: 2, done: true, finished: new Date(2026, 11, 21, 23, 59).toISOString() },
+    { id: 3, done: false }
+  ];
+
+  assert.deepEqual(
+    filterTasksByDoneCutoff(tasks, "1", now).map(task => task.id),
+    [1, 3]
+  );
+});
+
+test("filterTasksByDoneCutoff supports no completed tasks without mutation", () => {
+  const tasks = [
+    { id: 1, done: true },
+    { id: 2, done: false }
+  ];
+  const original = tasks.slice();
+
+  assert.deepEqual(filterTasksByDoneCutoff(tasks, "none").map(task => task.id), [2]);
+  assert.deepEqual(tasks, original);
+});
 
 test("reorderTasksByVisibleRows keeps hidden tasks in their slots", () => {
   const activeTasks = [

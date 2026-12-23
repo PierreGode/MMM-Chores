@@ -103,15 +103,15 @@
                     <label class="form-check-label small text-muted" for="tasksMyFilter" id="taskMyFilterLabel" data-i18n="showMyTasksLabel">Show only my tasks</label>
                   </div>
                   <div class="d-flex align-items-center gap-1 m-0">
-                    <label class="small text-muted m-0" for="tasksDoneCutoff" id="taskDoneCutoffLabel">Done:</label>
+                    <label class="small text-muted m-0" for="tasksDoneCutoff" id="taskDoneCutoffLabel" data-i18n="doneCutoffLabel">Completed:</label>
                     <select class="form-select form-select-sm" id="tasksDoneCutoff" style="width:auto;">
-                      <option value="none">No done tasks</option>
-                      <option value="1">yesterday</option>
-                      <option value="7" selected>last 7d</option>
-                      <option value="14">last 14d</option>
-                      <option value="30">last 30d</option>
-                      <option value="90">last 90d</option>
-                      <option value="">All time</option>
+                      <option value="none" data-i18n="doneCutoffOptions.none">No done tasks</option>
+                      <option value="1" data-i18n="doneCutoffOptions.yesterday">Since yesterday</option>
+                      <option value="7" data-i18n="doneCutoffOptions.last7">Last 7 days</option>
+                      <option value="14" data-i18n="doneCutoffOptions.last14">Last 14 days</option>
+                      <option value="30" data-i18n="doneCutoffOptions.last30">Last 30 days</option>
+                      <option value="90" data-i18n="doneCutoffOptions.last90">Last 90 days</option>
+                      <option value="" data-i18n="doneCutoffOptions.all" selected>All time</option>
                     </select>
                   </div>
                   <span class="badge bg-light text-dark fw-normal">
