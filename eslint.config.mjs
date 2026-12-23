@@ -42,10 +42,16 @@ export default defineConfig([
     plugins: { js },
     extends: ["js/recommended"],
     rules: {
-      "no-empty": ["error", { allowEmptyCatch: true }],
-      "no-unused-vars": ["error", { argsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" }],
-      "no-useless-assignment": "off",
-      "prefer-const": "error"
+      "dot-notation": "error",
+      eqeqeq: ["error", "always"],
+      "no-eval": "error",
+      "no-implied-eval": "error",
+      "no-new-func": "error",
+      "no-return-await": "error",
+      "no-throw-literal": "error",
+      "no-var": "error",
+      "prefer-const": "error",
+      "prefer-promise-reject-errors": "error"
     }
   },
   {
