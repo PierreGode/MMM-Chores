@@ -102,6 +102,18 @@
                     <input class="form-check-input" type="checkbox" role="switch" id="tasksMyFilter">
                     <label class="form-check-label small text-muted" for="tasksMyFilter" id="taskMyFilterLabel" data-i18n="showMyTasksLabel">Show only my tasks</label>
                   </div>
+                  <div class="d-flex align-items-center gap-1 m-0">
+                    <label class="small text-muted m-0" for="tasksDoneCutoff" id="taskDoneCutoffLabel" data-i18n="doneCutoffLabel">Completed:</label>
+                    <select class="form-select form-select-sm" id="tasksDoneCutoff" style="width:auto;">
+                      <option value="none" data-i18n="doneCutoffOptions.none">No done tasks</option>
+                      <option value="1" data-i18n="doneCutoffOptions.yesterday">Since yesterday</option>
+                      <option value="7" data-i18n="doneCutoffOptions.last7">Last 7 days</option>
+                      <option value="14" data-i18n="doneCutoffOptions.last14">Last 14 days</option>
+                      <option value="30" data-i18n="doneCutoffOptions.last30">Last 30 days</option>
+                      <option value="90" data-i18n="doneCutoffOptions.last90">Last 90 days</option>
+                      <option value="" data-i18n="doneCutoffOptions.all" selected>All time</option>
+                    </select>
+                  </div>
                   <span class="badge bg-light text-dark fw-normal">
                     <i class="bi bi-check2-square text-success me-1"></i><span id="doneLabel"> done</span>&nbsp;&nbsp;
                     <i class="bi bi-square text-muted me-1"></i><span id="pendingLabel"> pending</span>

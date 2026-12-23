@@ -1,3 +1,25 @@
+const VALID_DONE_CUTOFFS = new Set(["", "none", "1", "7", "14", "30", "90"]);
+
+function normalizeDoneCutoff(value) {
+  const cutoff = value == null ? "" : String(value);
+  return VALID_DONE_CUTOFFS.has(cutoff) ? cutoff : "";
+}
+
+function filterTasksByDoneCutoff(tasks, cutoffValue, now = new Date()) {
+  const cutoff = normalizeDoneCutoff(cutoffValue);
+  if (cutoff === "") return tasks;
+  if (cutoff === "none") return tasks.filter(task => !task.done);
+
+  const cutoffDate = new Date(now);
+  cutoffDate.setDate(cutoffDate.getDate() - Number(cutoff));
+  cutoffDate.setHours(0, 0, 0, 0);
+  return tasks.filter(task => {
+    if (!task.done || !task.finished) return true;
+    const finished = new Date(task.finished);
+    return Number.isNaN(finished.getTime()) || finished >= cutoffDate;
+  });
+}
+
 function getRecurringRootTasks(tasks) {
   const seenSeries = new Set();
   return tasks.filter(task => {
@@ -49,7 +71,9 @@ function reorderRecurringTaskSeries(activeTasks, displayedTasks, oldIndex, newIn
 }
 
 const helpers = {
+  filterTasksByDoneCutoff,
   getRecurringRootTasks,
+  normalizeDoneCutoff,
   reorderRecurringTaskSeries,
   reorderTasksByVisibleRows
 };

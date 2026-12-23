@@ -49,6 +49,8 @@ const TASK_SERIES_FILTER_KEY = 'mmm-chores-series-filter';
 let showTaskSeriesRootsOnly = localStorage.getItem(TASK_SERIES_FILTER_KEY) === '1';
 const TASK_GROUP_FILTER_KEY = 'mmm-chores-group-filter';
 let showTaskGroupByPerson = localStorage.getItem(TASK_GROUP_FILTER_KEY) === '1';
+const DONE_CUTOFF_KEY = 'mmm-chores-done-cutoff';
+let doneCutoffDays = MMAdminTasks.normalizeDoneCutoff(localStorage.getItem(DONE_CUTOFF_KEY));
 const personRewardsModalEl = document.getElementById('personRewardsModal');
 const personRewardTitlesContainer = document.getElementById('personRewardTitlesContainer');
 const personRewardTitleInputs = [];
@@ -1776,6 +1778,27 @@ function setLanguage(lang) {
     }
   }
 
+  const doneCutoffSelect = document.getElementById('tasksDoneCutoff');
+  if (doneCutoffSelect) {
+    doneCutoffSelect.value = doneCutoffDays;
+    const doneCutoffLabel = document.getElementById('taskDoneCutoffLabel');
+    if (doneCutoffLabel) doneCutoffLabel.textContent = t.doneCutoffLabel || 'Completed:';
+    const doneCutoffOptions = t.doneCutoffOptions || {};
+    Array.from(doneCutoffSelect.options).forEach(option => {
+      const keys = { none: 'none', 1: 'yesterday', 7: 'last7', 14: 'last14', 30: 'last30', 90: 'last90', '': 'all' };
+      const text = doneCutoffOptions[keys[option.value]];
+      if (text) option.textContent = text;
+    });
+    if (!doneCutoffSelect.dataset.bound) {
+      doneCutoffSelect.addEventListener('change', (e) => {
+        doneCutoffDays = MMAdminTasks.normalizeDoneCutoff(e.target.value);
+        localStorage.setItem(DONE_CUTOFF_KEY, doneCutoffDays);
+        renderTasks();
+      });
+      doneCutoffSelect.dataset.bound = 'true';
+    }
+  }
+
   const analyticsHeader = document.getElementById("analyticsHeader");
   if (analyticsHeader) analyticsHeader.textContent = t.analyticsTitle;
   const addChartSelect = document.getElementById("addChartSelect");
@@ -2327,6 +2350,7 @@ function renderTasks() {
 
   const recurringTasks = MMAdminTasks.getRecurringRootTasks(activeTasks);
   let visibleTasks = showTaskSeriesRootsOnly ? recurringTasks : activeTasks;
+  visibleTasks = MMAdminTasks.filterTasksByDoneCutoff(visibleTasks, doneCutoffDays);
 
   if ((showMyTasksOnly || userPermission === 'regular') && currentPersonId) {
     visibleTasks = visibleTasks.filter(task => task.assignedTo === currentPersonId);
