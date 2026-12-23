@@ -1,7 +1,7 @@
 const VALID_DONE_CUTOFFS = new Set(["", "none", "1", "7", "14", "30", "90"]);
 
 function normalizeDoneCutoff(value) {
-  const cutoff = value == null ? "" : String(value);
+  const cutoff = value === null || value === undefined ? "" : String(value);
   return VALID_DONE_CUTOFFS.has(cutoff) ? cutoff : "";
 }
 

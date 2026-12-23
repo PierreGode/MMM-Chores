@@ -967,7 +967,9 @@ function initAiChatSpeechRecognition() {
   if (aiChatRecognizer) {
     try {
       aiChatRecognizer.abort();
-    } catch {}
+    } catch {
+      // The recognition session may already be stopped.
+    }
     aiChatRecognizer = null;
   }
 
@@ -2979,7 +2981,7 @@ function addChart(type) {
 
 function renderChart(canvasId, type) {
   const ctx = document.getElementById(canvasId).getContext("2d");
-  let data = { labels: [], datasets: [] };
+  let data;
   let options = { scales: { y: { beginAtZero: true } } };
   let chartType = "bar";
 
@@ -3342,7 +3344,11 @@ async function initApp() {
     if (logoutBtn) logoutBtn.style.display = 'none';
   } else if (logoutBtn) {
     logoutBtn.addEventListener('click', async () => {
-      try { await authFetch('/api/logout', { method: 'POST' }); } catch {}
+      try {
+        await authFetch('/api/logout', { method: 'POST' });
+      } catch {
+        // Local logout should still clear the token if the request fails.
+      }
       localStorage.removeItem('choresToken');
       window.location.reload();
     });

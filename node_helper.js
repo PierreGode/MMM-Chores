@@ -1,10 +1,10 @@
 const Log        = require("logger");
 const NodeHelper = require("node_helper");
 const express    = require("express");
-const path       = require("path");
-const fs         = require("fs");
-const https      = require("https");
-const { exec }   = require("child_process");
+const path       = require("node:path");
+const fs         = require("node:fs");
+const https      = require("node:https");
+const { exec }   = require("node:child_process");
 const { VENDOR_PACKAGES } = require("./lib/vendor-assets");
 const {
   endRecurringSeries,

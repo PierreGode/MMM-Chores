@@ -281,7 +281,7 @@ Module.register("MMM-Chores", {
   buildChartData(type) {
     const source = Array.isArray(this.allTasks) && this.allTasks.length ? this.allTasks : this.tasks;
     const filteredTasks = fn => source.filter(t => !(t.deleted && !t.done) && fn(t));
-    let data = { labels: [], datasets: [] };
+    let data;
     let options = { scales: { y: { beginAtZero: true } } };
     let chartType = "bar";
 
@@ -642,11 +642,11 @@ Module.register("MMM-Chores", {
       // Show coins if the coin system is active and the mirror toggle allows it; otherwise show level info
       if (this.config.usePointSystem) {
         if (this.config.showCoinsOnMirror !== false){
-          if (this.config.groupPerUserOnMirror == false && p) {
+          if (this.config.groupPerUserOnMirror === false && p) {
             const coins = p.points || 0;
             html += ` <span class="coin-badge">🪙${coins}</span>`;
           }
-          if (this.config.groupPerUserOnMirror == true && task.points) {
+          if (this.config.groupPerUserOnMirror === true && task.points) {
             const yield_coins = task.points || 0;
             html += ` <span class="coin-badge">🪙${yield_coins}</span>`;
           }
