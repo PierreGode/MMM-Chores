@@ -389,6 +389,12 @@ function initSettingsForm(settings) {
       }
     }
 
+    // Show/hide redeemed rewards toggle based on system (as on page load)
+    const showRedeemedRewardsContainer = document.getElementById('settingsShowRedeemedRewardsContainer');
+    if (showRedeemedRewardsContainer) {
+      showRedeemedRewardsContainer.style.display = system === 'coins' ? '' : 'none';
+    }
+
     // Show/hide coin badge toggle based on system
     const showCoinsContainer = document.getElementById('settingsShowCoinsOnMirrorContainer');
     if (showCoinsContainer) {
