@@ -2413,13 +2413,17 @@ function renderTasks() {
             const seriesId = task.seriesId || task.id;
             if (!usedSeries.has(seriesId)) {
               reordered.push(task);
-              usedSeries.add(seriesId);
             }
           });
         } else {
-          reordered = activeSnapshot.slice();
-          const moved = reordered.splice(evt.oldIndex, 1)[0];
-          reordered.splice(evt.newIndex, 0, moved);
+          // The drag positions refer to the visible rows, so only reorder those and
+          // keep tasks hidden by a filter in place.
+          const displayed = visibleTasks.slice();
+          const moved = displayed.splice(evt.oldIndex, 1)[0];
+          displayed.splice(evt.newIndex, 0, moved);
+          const visibleIds = new Set(visibleTasks.map(task => task.id));
+          let next = 0;
+          reordered = activeSnapshot.map(task => visibleIds.has(task.id) ? displayed[next++] : task);
         }
 
         let i = 0;
