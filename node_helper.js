@@ -6,9 +6,13 @@ const fs         = require("fs");
 const https      = require("https");
 const { exec }   = require("child_process");
 const {
+  endRecurringSeries,
+  getLatestRecurringInstance,
   getNextDate,
+  getSeriesEndDate,
   getSeriesId,
-  hasRecurringInstance
+  hasRecurringInstance,
+  isRecurringDateAllowed
 } = require("./lib/recurring");
 
 let LANGUAGES = {};
@@ -889,8 +893,13 @@ function createRecurringInstanceFromTask(templateTask, date) {
     Log.log(`createRecurringInstanceFromTask: Skipping duplicate series ${seriesId} on ${date}`);
     return null;
   }
+  if (!isRecurringDateAllowed(tasks, templateTask, date)) {
+    Log.log(`createRecurringInstanceFromTask: Series ${seriesId} ended before ${date}`);
+    return null;
+  }
 
   ensureTaskSeriesMetadata(templateTask);
+  const seriesEndDate = getSeriesEndDate(tasks, templateTask);
 
   const newTask = {
     id: generateTaskId(),
@@ -904,6 +913,7 @@ function createRecurringInstanceFromTask(templateTask, date) {
     seriesAnchor: templateTask.seriesAnchor
   };
 
+  if (seriesEndDate) newTask.seriesEndDate = seriesEndDate;
   if (templateTask.points !== undefined) {
     newTask.points = templateTask.points;
   }
@@ -933,6 +943,11 @@ function createRecurringInstanceFromTask(templateTask, date) {
  *   3. If that task's date is before today, calculate the next date(s) that should exist
  *   4. Check if those dates already exist (prevent duplicates)
  *   5. Create missing instances
+ *
+ * DELETED TASKS:
+ *   Deleted tasks are part of the series here. They act as tombstones for their date,
+ *   so that occurrence is never recreated. If every task on the latest date is deleted,
+ *   the series has ended and no later occurrence is generated.
  *
  * THE DUPLICATE PREVENTION LOGIC:
  *   The dateSet check at line 994 is what prevents duplicates:
@@ -967,17 +982,29 @@ function ensureRecurringInstancesUpToToday() {
     seriesMap.get(seriesId).tasks.push(task);
   });
 
+  // Also push deleted tasks into the series so their dates appear in dateSet.
+  tasks.forEach(task => {
+    if (!task || !task.deleted) return;
+    if (!task.recurring || task.recurring === "none") return;
+    if (!task.date) return;
+    const seriesId = getSeriesId(task);
+    if (seriesMap.has(seriesId)) {
+      seriesMap.get(seriesId).tasks.push(task);
+    }
+  });
+
   let createdCount = 0;
 
   seriesMap.forEach(entry => {
     const seriesTasks = entry.tasks
-      .filter(task => task && !task.deleted && task.date)
+      .filter(task => task && task.date)
       .sort((a, b) => getSortableDateKey(a.date).localeCompare(getSortableDateKey(b.date)));
     if (!seriesTasks.length) return;
 
     const dateSet = new Set(seriesTasks.map(t => t.date));
-    const lastTask = seriesTasks[seriesTasks.length - 1];
-    if (!lastTask || !lastTask.date) return;
+    const lastTask = getLatestRecurringInstance(seriesTasks);
+    if (!lastTask) return;
+    // A task on or after today, deleted or not, means this date is already represented.
     if (lastTask.date >= today) return;
 
     let candidateDate = lastTask.date;
@@ -2029,8 +2056,14 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
       const task = tasks.find(t => t.id === id);
       if (!task) return res.status(404).json({ error: "Task not found" });
 
+      const stopSeries = normalizeBooleanInput(req.body?.stopSeries) === true;
       task.deleted = true;
-      Log.log("DELETE /api/tasks/" + id);
+
+      if (stopSeries && task.recurring && task.recurring !== "none") {
+        endRecurringSeries(tasks, task);
+      }
+
+      Log.log(`DELETE /api/tasks/${id}${stopSeries ? " (stop series)" : ""}`);
       const ok = await broadcastTasks(self);
       res.json({ success: ok });
     });

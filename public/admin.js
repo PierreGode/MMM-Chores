@@ -24,6 +24,8 @@ let currentPersonId = null;
 let loginEnabled = true;
 let editTaskId = null;
 let editTaskModal = null;
+let recurringDeleteTask = null;
+let recurringDeleteModal = null;
 let customLevelTitles = {};
 let personRewardsTarget = null;
 let editCoinsPersonId = null;
@@ -1391,6 +1393,19 @@ function setLanguage(lang) {
   if (rewardsSave) rewardsSave.textContent = t.saveButton || 'Save';
   const logoutBtn = document.getElementById('logoutBtn');
   if (logoutBtn) logoutBtn.title = t.logout || 'Logout';
+  const recurringDeleteTitle = document.getElementById('recurringDeleteTitle');
+  if (recurringDeleteTitle) recurringDeleteTitle.textContent = t.deleteRecurringTitle || 'Delete recurring task';
+  const recurringDeleteMessage = document.getElementById('recurringDeleteMessage');
+  if (recurringDeleteMessage) {
+    recurringDeleteMessage.textContent = t.deleteRecurringMessage ||
+      'Delete only this occurrence, or stop the entire recurring series from this date?';
+  }
+  const deleteOccurrenceBtn = document.getElementById('deleteOccurrenceBtn');
+  if (deleteOccurrenceBtn) deleteOccurrenceBtn.textContent = t.deleteOccurrenceButton || 'Delete this occurrence';
+  const stopRecurringSeriesBtn = document.getElementById('stopRecurringSeriesBtn');
+  if (stopRecurringSeriesBtn) {
+    stopRecurringSeriesBtn.textContent = t.stopRecurringSeriesButton || 'This and future occurrences';
+  }
   const showPastLbl = document.querySelector("label[for='settingsShowPast']");
   if (showPastLbl) showPastLbl.textContent = t.showPastLabel || 'Show past tasks';
   const hideCompletedFromPreviousDaysLbl = document.querySelector("label[for='settingsHideCompletedFromPreviousDays']");
@@ -2497,7 +2512,7 @@ function createTaskElement(task, t, canWrite, canDelete, isCoinSystemActive) {
         del.className = "btn btn-sm btn-outline-danger";
         del.title = t.remove;
         del.innerHTML = '<i class="bi bi-trash"></i>';
-        del.addEventListener("click", () => deleteTask(task.id));
+        del.addEventListener("click", () => deleteTask(task));
         actions.appendChild(del);
       }
 
@@ -2809,9 +2824,50 @@ async function deletePerson(id) {
   }
 }
 
-async function deleteTask(id) {
-  await authFetch(`/api/tasks/${id}`, { method: "DELETE" });
+async function deleteTaskRequest(taskId, stopSeries = false) {
+  await authFetch(`/api/tasks/${taskId}`, {
+    method: "DELETE",
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ stopSeries })
+  });
   await fetchTasks();
+}
+
+async function deleteTask(task) {
+  const isRecurring = task.recurring && task.recurring !== "none";
+  if (!isRecurring) {
+    await deleteTaskRequest(task.id);
+    return;
+  }
+
+  recurringDeleteTask = task;
+  const taskName = document.getElementById('recurringDeleteTaskName');
+  if (taskName) taskName.textContent = task.name;
+  if (!recurringDeleteModal) {
+    const modalEl = document.getElementById('recurringDeleteModal');
+    if (modalEl) recurringDeleteModal = new bootstrap.Modal(modalEl);
+  }
+  if (recurringDeleteModal) recurringDeleteModal.show();
+}
+
+const deleteOccurrenceBtn = document.getElementById('deleteOccurrenceBtn');
+if (deleteOccurrenceBtn) {
+  deleteOccurrenceBtn.addEventListener('click', async () => {
+    const task = recurringDeleteTask;
+    recurringDeleteTask = null;
+    recurringDeleteModal?.hide();
+    if (task) await deleteTaskRequest(task.id);
+  });
+}
+
+const stopRecurringSeriesBtn = document.getElementById('stopRecurringSeriesBtn');
+if (stopRecurringSeriesBtn) {
+  stopRecurringSeriesBtn.addEventListener('click', async () => {
+    const task = recurringDeleteTask;
+    recurringDeleteTask = null;
+    recurringDeleteModal?.hide();
+    if (task) await deleteTaskRequest(task.id, true);
+  });
 }
 
 

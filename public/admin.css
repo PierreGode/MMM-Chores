@@ -543,6 +543,34 @@ select#taskRecurring option[value="first_monday_month"] {
   border-top: 1px solid var(--border);
 }
 
+.recurring-delete-footer {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.recurring-delete-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(250px, 100%);
+}
+
+.recurring-delete-actions .btn {
+  width: 100%;
+  white-space: normal;
+}
+
+@media (max-width: 575.98px) {
+  .recurring-delete-footer {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .recurring-delete-actions {
+    width: 100%;
+  }
+}
+
 [data-theme="dark"] .btn-close {
   filter: invert(1);
 }

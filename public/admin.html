@@ -803,6 +803,29 @@
     </div>
     </div>
     </div>
+    <!-- Delete Recurring Task Modal -->
+    <div class="modal fade" id="recurringDeleteModal" tabindex="-1" aria-labelledby="recurringDeleteTitle" aria-describedby="recurringDeleteMessage">
+      <div class="modal-dialog">
+        <div class="modal-content card-shadow">
+          <div class="modal-header">
+            <h5 class="modal-title" id="recurringDeleteTitle">Delete recurring task</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p id="recurringDeleteMessage">Choose whether to delete only this occurrence or stop the recurring series.</p>
+            <p class="fw-semibold mb-0" id="recurringDeleteTaskName"></p>
+          </div>
+          <div class="modal-footer recurring-delete-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="cancelButton">Cancel</button>
+            <div class="recurring-delete-actions">
+              <button type="button" class="btn btn-outline-danger" id="deleteOccurrenceBtn">Delete this occurrence</button>
+              <button type="button" class="btn btn-danger" id="stopRecurringSeriesBtn">This and future occurrences</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Rewards Modal -->
     <div class="modal fade" id="rewardsModal" tabindex="-1">
       <div class="modal-dialog">
