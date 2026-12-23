@@ -88,6 +88,7 @@
     "showCoinsOnMirror": { "type": "boolean", "default": true },
     "showLevelOnMirror": { "type": "boolean", "default": true },
     "showRedeemedRewards": { "type": "boolean", "default": true },
+    "showRewardsOnMirror": { "type": "boolean", "default": false },
     "usePointSystem": { "type": "boolean", "default": false },
     "groupPerUserOnMirror": { "type": "boolean", "default": false },
     "leveling": {
