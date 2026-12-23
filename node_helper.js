@@ -5,6 +5,7 @@ const path       = require("path");
 const fs         = require("fs");
 const https      = require("https");
 const { exec }   = require("child_process");
+const { VENDOR_PACKAGES } = require("./lib/vendor-assets");
 const {
   endRecurringSeries,
   getLatestRecurringInstance,
@@ -1718,6 +1719,9 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
 
     app.use(express.json());
     app.use(express.static(path.join(__dirname, "public")));
+    VENDOR_PACKAGES.forEach(packageName => {
+      app.use(`/vendor/${packageName}`, express.static(path.join(__dirname, "node_modules", packageName)));
+    });
     app.use("/img", express.static(path.join(__dirname, "img")));
     app.use("/MMM-Chores/img", express.static(path.join(__dirname, "img")));
 

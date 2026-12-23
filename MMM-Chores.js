@@ -102,9 +102,9 @@ Module.register("MMM-Chores", {
   },
 
   getScripts() {
-    const scripts = ["lib/rewards.js"];
+    const scripts = [this.file("lib/rewards.js")];
     if (this.config.showAnalyticsOnMirror) {
-      scripts.push("https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js");
+      scripts.push(this.file("node_modules/chart.js/dist/chart.umd.js"));
     }
     return scripts;
   },
@@ -152,7 +152,7 @@ Module.register("MMM-Chores", {
       }
       if (payload.showAnalyticsOnMirror && !prevAnalytics && typeof Chart === "undefined") {
         const script = document.createElement("script");
-        script.src = "https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js";
+        script.src = this.file("node_modules/chart.js/dist/chart.umd.js");
         script.onload = () => this.updateDom();
         document.head.appendChild(script);
       } else {
