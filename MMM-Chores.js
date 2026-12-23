@@ -102,12 +102,11 @@ Module.register("MMM-Chores", {
   },
 
   getScripts() {
+    const scripts = ["lib/rewards.js"];
     if (this.config.showAnalyticsOnMirror) {
-      return [
-        "https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"
-      ];
+      scripts.push("https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js");
     }
-    return [];
+    return scripts;
   },
 
   scheduleUpdate() {
@@ -796,7 +795,7 @@ Module.register("MMM-Chores", {
 
     // Reward catalogue — shown above everything else when enabled
     if (this.config.usePointSystem && this.config.showRewardsOnMirror) {
-      const catalogueRewards = (this.rewards || []).filter(r => r.active !== false);
+      const catalogueRewards = MMRewards.getVisibleRewards(this.rewards);
       if (catalogueRewards.length) {
         const catalogueWrap = document.createElement("div");
         catalogueWrap.className = "rewards-catalogue";

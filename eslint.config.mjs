@@ -30,6 +30,7 @@ export default defineConfig([
         MM: "readonly",
         Chart: "readonly",
         LANGUAGES: "readonly",
+        MMRewards: "readonly",
         Sortable: "readonly",
         filterVisibleAdminTasks: "readonly",
         bootstrap: "readonly",

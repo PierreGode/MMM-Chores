@@ -14,6 +14,7 @@ const {
   hasRecurringInstance,
   isRecurringDateAllowed
 } = require("./lib/recurring");
+const { getShowRewardsOnMirror } = require("./lib/rewards");
 
 let LANGUAGES = {};
 try {
@@ -1258,7 +1259,7 @@ module.exports = NodeHelper.create({
         textMirrorSize: previousSettings.textMirrorSize ?? payload.textMirrorSize,
         showPast: previousSettings.showPast ?? payload.showPast,
         hideCompletedFromPreviousDays: previousSettings.hideCompletedFromPreviousDays ?? payload.hideCompletedFromPreviousDays ?? false,
-        showRewardsOnMirror: previousSettings.showRewardsOnMirror ?? payload.showRewardsOnMirror ?? false,
+        showRewardsOnMirror: getShowRewardsOnMirror(previousSettings, payload),
         showAnalyticsOnMirror: previousSettings.showAnalyticsOnMirror ?? payload.showAnalyticsOnMirror,
         groupPerUserOnMirror: previousSettings.groupPerUserOnMirror ?? payload.groupPerUserOnMirror ?? false,
         useAI: previousSettings.useAI ?? payload.useAI,
