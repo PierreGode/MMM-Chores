@@ -6,6 +6,7 @@ const fs         = require("fs");
 const https      = require("https");
 const { exec }   = require("child_process");
 const {
+  getLatestRecurringInstance,
   getNextDate,
   getSeriesId,
   hasRecurringInstance
@@ -935,9 +936,9 @@ function createRecurringInstanceFromTask(templateTask, date) {
  *   5. Create missing instances
  *
  * DELETED TASKS:
- *   Deleted tasks are part of the series here. If the latest occurrence is on or after
- *   today, deleted or not, nothing is created. If every task on the latest date is
- *   deleted, the series has ended.
+ *   Deleted tasks are part of the series here. They act as tombstones for their date,
+ *   so that occurrence is never recreated. If every task on the latest date is deleted,
+ *   the series has ended and no later occurrence is generated.
  *
  * THE DUPLICATE PREVENTION LOGIC:
  *   The dateSet check at line 994 is what prevents duplicates:
@@ -992,12 +993,8 @@ function ensureRecurringInstancesUpToToday() {
     if (!seriesTasks.length) return;
 
     const dateSet = new Set(seriesTasks.map(t => t.date));
-    // The latest date can have both a deleted and a live task. The live one counts, so
-    // deleting a duplicate doesn't end the series.
-    const lastDate = seriesTasks[seriesTasks.length - 1].date;
-    const lastDateTasks = seriesTasks.filter(task => task.date === lastDate);
-    const lastTask = lastDateTasks.find(task => !task.deleted) || lastDateTasks[0];
-    if (!lastTask || !lastTask.date) return;
+    const lastTask = getLatestRecurringInstance(seriesTasks);
+    if (!lastTask) return;
     // If there is up to today (deleted or not), we consider that the recurrence is ensured
     if (lastTask.date >= today) return;
     // If the last task is deleted, no further recurrence is needed
@@ -2028,14 +2025,7 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
         const today = getLocalISO(new Date()).slice(0, 10);
         if (nextDate && nextDate > today) {
           await withRecurringTaskLock(() => {
-            // If the next task was deleted, the series was ended on purpose
-            const seriesId = getSeriesId(task);
-            const nextWasDeleted = tasks.some(t =>
-              t.deleted && t.date === nextDate && getSeriesId(t) === seriesId
-            );
-            if (!nextWasDeleted) {
-              createRecurringInstanceFromTask(task, nextDate);
-            }
+            createRecurringInstanceFromTask(task, nextDate);
           });
         }
       }

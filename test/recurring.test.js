@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 
 const {
+  getLatestRecurringInstance,
   getNextDate,
   getSeriesId,
   hasRecurringInstance
@@ -63,8 +64,34 @@ test("hasRecurringInstance keeps distinct series separate", () => {
   assert.equal(hasRecurringInstance(tasks, otherSeries, "2026-06-12"), false);
 });
 
-test("hasRecurringInstance ignores deleted instances", () => {
+test("hasRecurringInstance treats deleted instances as tombstones", () => {
   const tasks = [{ id: 11, seriesId: 4, date: "2026-06-12", deleted: true }];
 
-  assert.equal(hasRecurringInstance(tasks, { seriesId: 4 }, "2026-06-12"), false);
+  assert.equal(hasRecurringInstance(tasks, { seriesId: 4 }, "2026-06-12"), true);
+});
+
+test("getLatestRecurringInstance selects a deleted latest occurrence", () => {
+  const deleted = { id: 12, seriesId: 4, date: "2026-06-13", deleted: true };
+  const tasks = [
+    { id: 11, seriesId: 4, date: "2026-06-12" },
+    deleted
+  ];
+
+  assert.equal(getLatestRecurringInstance(tasks), deleted);
+});
+
+test("getLatestRecurringInstance prefers a live task on a duplicated date", () => {
+  const live = { id: 13, seriesId: 4, date: "2026-06-13" };
+  const tasks = [
+    { id: 11, seriesId: 4, date: "2026-06-12" },
+    { id: 12, seriesId: 4, date: "2026-06-13", deleted: true },
+    live
+  ];
+
+  assert.equal(getLatestRecurringInstance(tasks), live);
+});
+
+test("getLatestRecurringInstance ignores tasks without dates", () => {
+  assert.equal(getLatestRecurringInstance([]), null);
+  assert.equal(getLatestRecurringInstance([{ id: 11, seriesId: 4 }]), null);
 });
