@@ -2028,7 +2028,14 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
         const today = getLocalISO(new Date()).slice(0, 10);
         if (nextDate && nextDate > today) {
           await withRecurringTaskLock(() => {
-            createRecurringInstanceFromTask(task, nextDate);
+            // If the next task was deleted, the series was ended on purpose
+            const seriesId = getSeriesId(task);
+            const nextWasDeleted = tasks.some(t =>
+              t.deleted && t.date === nextDate && getSeriesId(t) === seriesId
+            );
+            if (!nextWasDeleted) {
+              createRecurringInstanceFromTask(task, nextDate);
+            }
           });
         }
       }
