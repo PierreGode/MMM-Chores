@@ -2249,12 +2249,15 @@ function renderPeople() {
       actions.className = 'btn-group btn-group-sm';
 
       if (isCoinSystemActive) {
-        const editCoinsBtn = document.createElement('button');
-        editCoinsBtn.className = 'btn btn-outline-secondary';
-        editCoinsBtn.title = LANGUAGES[currentLang].editCoinsModalTitle || 'Edit Coins';
-        editCoinsBtn.innerHTML = '<i class="bi bi-coin"></i>';
-        editCoinsBtn.onclick = () => openEditCoinsModal(person);
-        actions.appendChild(editCoinsBtn);
+        // Editing balances is a settings action, so it follows the settings lock
+        if (settingsMode === 'unlocked') {
+          const editCoinsBtn = document.createElement('button');
+          editCoinsBtn.className = 'btn btn-outline-secondary';
+          editCoinsBtn.title = LANGUAGES[currentLang].editCoinsModalTitle || 'Edit Coins';
+          editCoinsBtn.innerHTML = '<i class="bi bi-coin"></i>';
+          editCoinsBtn.onclick = () => openEditCoinsModal(person);
+          actions.appendChild(editCoinsBtn);
+        }
 
         const redeemBtn = document.createElement('button');
         redeemBtn.className = 'btn btn-outline-success';
@@ -3425,6 +3428,7 @@ async function initApp() {
       togglePinPrompt(false);
       if (lockedMsg) lockedMsg.classList.add('d-none');
       if (settingsForm) settingsForm.classList.remove('d-none');
+      renderPeople();
     } else {
       if (lockedMsg) {
         lockedMsg.textContent = LANGUAGES[currentLang].settingsWrongPin;
