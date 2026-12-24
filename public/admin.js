@@ -3264,23 +3264,48 @@ const root = document.documentElement;
 const themeBtn = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
 const STORAGE_KEY = "mmm-chores-theme";
+const THEME_PREFERENCES = ["system", "light", "dark"];
+const systemThemeMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+let themePreference = THEME_PREFERENCES.includes(localStorage.getItem(STORAGE_KEY))
+  ? localStorage.getItem(STORAGE_KEY)
+  : "system";
 
-const savedTheme = localStorage.getItem(STORAGE_KEY) || "light";
-root.setAttribute("data-theme", savedTheme);
-setIcon(savedTheme);
+function resolveTheme(preference) {
+  if (preference === "system") {
+    return systemThemeMedia?.matches ? "dark" : "light";
+  }
+  return preference;
+}
+
+function applyTheme(preference) {
+  themePreference = preference;
+  const resolvedTheme = resolveTheme(preference);
+  root.setAttribute("data-theme", resolvedTheme);
+  localStorage.setItem(STORAGE_KEY, preference);
+  setIcon(preference);
+}
+
+applyTheme(themePreference);
 
 themeBtn.addEventListener("click", () => {
-  const current = root.getAttribute("data-theme");
-  const theme = current === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", theme);
-  localStorage.setItem(STORAGE_KEY, theme);
-  setIcon(theme);
+  const currentIndex = THEME_PREFERENCES.indexOf(themePreference);
+  const nextPreference = THEME_PREFERENCES[(currentIndex + 1) % THEME_PREFERENCES.length];
+  applyTheme(nextPreference);
 });
 
-function setIcon(theme) {
-  themeIcon.className = theme === "dark"
-    ? "bi bi-moon-stars-fill"
-    : "bi bi-brightness-high-fill";
+if (systemThemeMedia) {
+  systemThemeMedia.addEventListener("change", () => {
+    if (themePreference === "system") applyTheme("system");
+  });
+}
+
+function setIcon(preference) {
+  const icons = {
+    dark: "bi bi-moon-stars-fill",
+    light: "bi bi-brightness-high-fill",
+    system: "bi bi-circle-half"
+  };
+  themeIcon.className = icons[preference];
 }
 
 async function initApp() {
