@@ -1264,6 +1264,7 @@ module.exports = NodeHelper.create({
         showRewardsOnMirror: getShowRewardsOnMirror(previousSettings, payload),
         showAnalyticsOnMirror: previousSettings.showAnalyticsOnMirror ?? payload.showAnalyticsOnMirror,
         groupPerUserOnMirror: previousSettings.groupPerUserOnMirror ?? payload.groupPerUserOnMirror ?? false,
+        showUnassignedOnMirror: previousSettings.showUnassignedOnMirror ?? payload.showUnassignedOnMirror ?? false,
         useAI: previousSettings.useAI ?? payload.useAI,
         chatbotEnabled: previousSettings.chatbotEnabled ?? payload.chatbotEnabled ?? false,
         chatbotVoice: previousSettings.chatbotVoice ?? payload.chatbotVoice ?? "nova",
@@ -1310,6 +1311,9 @@ module.exports = NodeHelper.create({
     }
     if (notification === "USER_TOGGLE_CHORE") {
       this.handleUserToggle(payload);
+    }
+    if (notification === "USER_ASSIGN_CHORE") {
+      this.handleUserAssign(payload);
     }
     if (notification === "VOICE_COMMAND") {
       this.handleVoiceCommand(payload);
@@ -1707,6 +1711,47 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
       this.sendSocketNotification("CHORES_DATA", filtered);
     } catch (e) {
       Log.error("MMM-Chores: failed updating task", e);
+    }
+  },
+
+  /**
+   * Assigns an unassigned task to the person chosen on the mirror. A recurring task leaves
+   * its series, so only this occurrence is assigned and the others stay unassigned.
+   *
+   * @param {Object} payload - { id: taskId, personId: number }
+   */
+  async handleUserAssign({ id, personId }) {
+    try {
+      const task = tasks.find(t => t.id === id);
+      if (!task) {
+        Log.warn("MMM-Chores: can't assign, task not found:", id);
+        return;
+      }
+
+      const body = { assignedTo: personId };
+      if (task.recurring && task.recurring !== "none") {
+        // Make sure the series continues without this occurrence
+        await withRecurringTaskLock(() => {
+          const today = getLocalISO(new Date()).slice(0, 10);
+          createRecurringInstanceFromTask(task, getFollowUpDate(tasks, task, today));
+        });
+        body.recurring = "none";
+        body.seriesId = null;
+      }
+
+      const headers = { "Content-Type": "application/json" };
+      if (this.config.login && this.internalToken) {
+        headers["x-auth-token"] = this.internalToken;
+      }
+      // PUT /api/tasks/:id broadcasts the updated tasks to all clients
+      const res = await fetch(`http://localhost:${this.config.adminPort}/api/tasks/${id}`, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) Log.error(`MMM-Chores: failed assigning task ${id}: HTTP ${res.status}`);
+    } catch (e) {
+      Log.error("MMM-Chores: failed assigning task", e);
     }
   },
 

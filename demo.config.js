@@ -36,6 +36,7 @@ const config = {
         showRedeemedRewards: true,
         usePointSystem: false,
         groupPerUserOnMirror: false,
+        showUnassignedOnMirror: false,
         leveling: {
           enabled: true,
           mode: "years",

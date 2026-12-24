@@ -39,6 +39,7 @@ Module.register("MMM-Chores", {
     showRewardsOnMirror: false,   // display reward catalogue (name + cost) at the top of the mirror
     usePointSystem: false,        // use point system instead of level system
     groupPerUserOnMirror: false,  // group tasks by user on mirror instead of showing a single list (only applies when showLevelOnMirror is false)
+    showUnassignedOnMirror: false, // show tasks without an assigned person on the mirror, with a dropdown to claim them
     leveling: {
       enabled: true,
       mode: "years",
@@ -632,6 +633,37 @@ Module.register("MMM-Chores", {
     const text = document.createTextNode(`${task.name} ${dateText}`);
     li.appendChild(text);
 
+    // Assign dropdown for unassigned tasks (shown when showUnassignedOnMirror is active)
+    if (!task.assignedTo && this.config.showUnassignedOnMirror && this.people && this.people.length) {
+      const select = document.createElement("select");
+      select.className = "assign-select";
+      select.title = "Assign to…";
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Assign…";
+      placeholder.disabled = true;
+      placeholder.selected = true;
+      select.appendChild(placeholder);
+
+      this.people.forEach(person => {
+        const opt = document.createElement("option");
+        opt.value = person.id;
+        opt.textContent = person.name;
+        select.appendChild(opt);
+      });
+
+      select.addEventListener("change", (e) => {
+        const personId = parseInt(e.target.value, 10);
+        if (!personId) return;
+        this.assignTask(task, personId);
+        // Disable immediately to prevent double-tap
+        select.disabled = true;
+      });
+
+      li.appendChild(select);
+    }
+
     if (task.assignedTo) {
       const p = this.getPerson(task.assignedTo);
       const assignedEl = document.createElement("span");
@@ -668,6 +700,10 @@ Module.register("MMM-Chores", {
     return li;
   },
 
+  assignTask(task, personId) {
+    this.sendSocketNotification("USER_ASSIGN_CHORE", { id: task.id, personId });
+  },
+
   renderGrouped(visible) {
     const container = document.createElement("div");
 
@@ -682,6 +718,9 @@ Module.register("MMM-Chores", {
       });
     });
 
+    const unassigned = { person: { name: "Unassigned" }, tasks: [] };
+    grouped.set(null, unassigned);
+
     // Add tasks to their assigned person
     visible.forEach(task => {
       if (task.assignedTo) {
@@ -695,6 +734,8 @@ Module.register("MMM-Chores", {
         if (entry) {
           entry.tasks.push(task);
         }
+      } else {
+        unassigned.tasks.push(task);
       }
     });
 
@@ -702,13 +743,15 @@ Module.register("MMM-Chores", {
     Array.from(grouped.values())
       .sort((a, b) => a.person.name.localeCompare(b.person.name))
       .forEach(group => {
+        if (group === unassigned && !group.tasks.length) return;
+
         // User header with current coin balance if coin system is active
         const header = document.createElement("div");
         header.className = `${this.config.textMirrorSize} bright`;
         header.style.marginTop = "8px";
         header.textContent = group.person.name;
 
-        if (this.config.usePointSystem && this.config.showCoinsOnMirror !== false) {
+        if (this.config.usePointSystem && this.config.showCoinsOnMirror !== false && group !== unassigned) {
           const currentCoins = group.person.points || 0;
           const coinSpan = document.createElement("span");
           coinSpan.className = "coin-badge";
@@ -829,6 +872,7 @@ Module.register("MMM-Chores", {
     // Filter out all deleted tasks completely from the mirror
     const visible = this.tasks
       .filter(t => !t.deleted && this.shouldShowTask(t))
+      .filter(t => t.assignedTo || this.config.showUnassignedOnMirror)
       .sort((a, b) => {
         if (a.done && !b.done) return 1;
         if (!a.done && b.done) return -1;
