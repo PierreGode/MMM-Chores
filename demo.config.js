@@ -21,6 +21,7 @@ const config = {
         showDays: 3,
         showPast: true,
         hideCompletedFromPreviousDays: false,
+        showDeleteOnMirror: false,
         dateFormatting: "yyyy-mm-dd",
         textMirrorSize: "medium",
         useAI: false,

@@ -39,6 +39,11 @@
       "default": false,
       "description": "Hide tasks completed before today from the admin interface"
     },
+    "showDeleteOnMirror": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show a delete button on the mirror for overdue, assigned tasks"
+    },
     "dateFormatting": {
       "type": "string",
       "default": "yyyy-mm-dd",

@@ -21,6 +21,7 @@ Module.register("MMM-Chores", {
     showDays: 1,
     showPast: false,
     hideCompletedFromPreviousDays: false,
+    showDeleteOnMirror: false,    // show a delete button on the mirror for overdue, assigned tasks
     dateFormatting: "yyyy-mm-dd", // Standardformat, kan ändras i config
     textMirrorSize: "small",     // small, medium or large
     useAI: true,                  // hide AI features when false
@@ -141,6 +142,14 @@ Module.register("MMM-Chores", {
       this.people = payload;
       this.updateDom();
     }
+    if (notification === "USER_DELETE_CHORE_RESULT" && !payload?.success) {
+      this.deleteErrorMessage = "Could not delete task. Please try again.";
+      this.updateDom();
+      setTimeout(() => {
+        this.deleteErrorMessage = null;
+        this.updateDom();
+      }, 5000);
+    }
     if (notification === "SETTINGS_UPDATE") {
       const prevAnalytics = this.config.showAnalyticsOnMirror;
       Object.assign(this.config, payload);
@@ -220,7 +229,8 @@ Module.register("MMM-Chores", {
     if (diffDays < 0) {
       // Task is in the past. Respect the showPast setting and only display
       // unfinished tasks when enabled. Completed past tasks are always hidden.
-      if (!showPast) return false;
+      const canDelete = this.config.showDeleteOnMirror && task.assignedTo && !task.done;
+      if (!showPast && !canDelete) return false;
       return !task.done;
     }
     return diffDays < showDays;
@@ -615,6 +625,11 @@ Module.register("MMM-Chores", {
     }
   },
 
+  deleteTask(task) {
+    this.deleteErrorMessage = null;
+    this.sendSocketNotification("USER_DELETE_CHORE", { id: task.id });
+  },
+
   renderTaskItem(task) {
     const li = document.createElement("li");
     li.className = `${this.config.textMirrorSize}${task.done ? " task-done" : ""}`;
@@ -695,6 +710,31 @@ Module.register("MMM-Chores", {
 
       assignedEl.innerHTML = html;
       li.appendChild(assignedEl);
+    }
+
+    // Delete button for past assigned not-done tasks (showDeleteOnMirror)
+    if (this.config.showDeleteOnMirror && task.assignedTo && !task.done) {
+      const parts = typeof task.date === "string" ? task.date.split("-").map(Number) : [];
+      const tDate = parts.length === 3
+        ? new Date(parts[0], parts[1] - 1, parts[2])
+        : new Date(task.date);
+      tDate.setHours(0, 0, 0, 0);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (tDate < today) {
+        const delBtn = document.createElement("button");
+        delBtn.className = "chore-delete-btn";
+        delBtn.title = "Delete task";
+        delBtn.setAttribute("aria-label", "Delete task");
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (!window.confirm(`Delete "${task.name}"?`)) return;
+          delBtn.disabled = true;
+          this.deleteTask(task);
+        });
+        li.appendChild(delBtn);
+      }
     }
 
     return li;
@@ -833,6 +873,13 @@ Module.register("MMM-Chores", {
       const note = document.createElement("div");
       note.className = "small bright";
       note.innerHTML = this.titleChangeMessage;
+      wrapper.appendChild(note);
+    }
+
+    if (this.deleteErrorMessage) {
+      const note = document.createElement("div");
+      note.className = "small bright";
+      note.textContent = this.deleteErrorMessage;
       wrapper.appendChild(note);
     }
 

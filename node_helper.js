@@ -1261,6 +1261,7 @@ module.exports = NodeHelper.create({
         textMirrorSize: previousSettings.textMirrorSize ?? payload.textMirrorSize,
         showPast: previousSettings.showPast ?? payload.showPast,
         hideCompletedFromPreviousDays: previousSettings.hideCompletedFromPreviousDays ?? payload.hideCompletedFromPreviousDays ?? false,
+        showDeleteOnMirror: previousSettings.showDeleteOnMirror ?? payload.showDeleteOnMirror ?? false,
         showRewardsOnMirror: getShowRewardsOnMirror(previousSettings, payload),
         showAnalyticsOnMirror: previousSettings.showAnalyticsOnMirror ?? payload.showAnalyticsOnMirror,
         groupPerUserOnMirror: previousSettings.groupPerUserOnMirror ?? payload.groupPerUserOnMirror ?? false,
@@ -1320,6 +1321,9 @@ module.exports = NodeHelper.create({
     }
     if (notification === "VOICE_COMMAND") {
       this.handleVoiceCommand(payload);
+    }
+    if (notification === "USER_DELETE_CHORE") {
+      this.handleUserDelete(payload);
     }
   },
 
@@ -1649,6 +1653,38 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
         tasks: relevantTasks,
         people: people
       });
+  },
+
+  /**
+   * Deletes one task from the mirror. For a recurring task this is the same as "Delete this
+   * occurrence" in the admin page: the series continues.
+   *
+   * @param {Object} payload - { id: taskId }
+   */
+  async handleUserDelete({ id }) {
+    try {
+      const headers = {};
+      if (this.config.login && this.internalToken) {
+        headers["x-auth-token"] = this.internalToken;
+      }
+      // DELETE /api/tasks/:id broadcasts the updated tasks to all clients
+      const res = await fetch(`http://localhost:${this.config.adminPort}/api/tasks/${id}`, {
+        method: "DELETE",
+        headers
+      });
+      const result = res.ok ? await res.json() : null;
+      if (!res.ok || result?.success !== true) {
+        throw new Error(`HTTP ${res.status}${result?.error ? `: ${result.error}` : ""}`);
+      }
+      this.sendSocketNotification("USER_DELETE_CHORE_RESULT", { id, success: true });
+    } catch (e) {
+      Log.error("MMM-Chores: failed deleting task", e);
+      this.sendSocketNotification("USER_DELETE_CHORE_RESULT", {
+        id,
+        success: false,
+        error: e.message
+      });
+    }
   },
 
   /**
