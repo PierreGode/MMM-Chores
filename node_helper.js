@@ -1672,9 +1672,18 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
         method: "DELETE",
         headers
       });
-      if (!res.ok) Log.error(`MMM-Chores: failed deleting task ${id}: HTTP ${res.status}`);
+      const result = res.ok ? await res.json() : null;
+      if (!res.ok || result?.success !== true) {
+        throw new Error(`HTTP ${res.status}${result?.error ? `: ${result.error}` : ""}`);
+      }
+      this.sendSocketNotification("USER_DELETE_CHORE_RESULT", { id, success: true });
     } catch (e) {
       Log.error("MMM-Chores: failed deleting task", e);
+      this.sendSocketNotification("USER_DELETE_CHORE_RESULT", {
+        id,
+        success: false,
+        error: e.message
+      });
     }
   },
 
