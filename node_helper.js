@@ -8,6 +8,7 @@ const { exec }   = require("node:child_process");
 const { VENDOR_PACKAGES } = require("./lib/vendor-assets");
 const {
   endRecurringSeries,
+  getFollowUpDate,
   getLatestRecurringInstance,
   getNextDate,
   getSeriesEndDate,
@@ -949,8 +950,8 @@ function createRecurringInstanceFromTask(templateTask, date) {
  *
  * DELETED TASKS:
  *   Deleted tasks are part of the series here. They act as tombstones for their date,
- *   so that occurrence is never recreated. If every task on the latest date is deleted,
- *   the series has ended and no later occurrence is generated.
+ *   so that occurrence is never recreated. A series whose tasks are all deleted is skipped.
+ *   DELETE /api/tasks/:id therefore creates the next occurrence when it removes the last one.
  *
  * THE DUPLICATE PREVENTION LOGIC:
  *   The dateSet check at line 994 is what prevents duplicates:
@@ -2064,10 +2065,26 @@ Return JSON only: {"action": "ACTION_NAME", "params": {...}, "response": "natura
       if (!task) return res.status(404).json({ error: "Task not found" });
 
       const stopSeries = normalizeBooleanInput(req.body?.stopSeries) === true;
+      const wasDeleted = task.deleted;
       task.deleted = true;
 
-      if (stopSeries && task.recurring && task.recurring !== "none") {
-        endRecurringSeries(tasks, task);
+      if (task.recurring && task.recurring !== "none") {
+        if (stopSeries) {
+          endRecurringSeries(tasks, task);
+        } else if (!wasDeleted) {
+          // A series without any remaining task would end, so create the next occurrence
+          await withRecurringTaskLock(() => {
+            const seriesId = getSeriesId(task);
+            const hasRemainingTask = tasks.some(other =>
+              !other.deleted &&
+              other.recurring && other.recurring !== "none" &&
+              getSeriesId(other) === seriesId
+            );
+            if (hasRemainingTask) return;
+            const today = getLocalISO(new Date()).slice(0, 10);
+            createRecurringInstanceFromTask(task, getFollowUpDate(tasks, task, today));
+          });
+        }
       }
 
       Log.log(`DELETE /api/tasks/${id}${stopSeries ? " (stop series)" : ""}`);

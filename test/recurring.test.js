@@ -3,6 +3,7 @@ const test = require("node:test");
 
 const {
   endRecurringSeries,
+  getFollowUpDate,
   getLatestRecurringInstance,
   getNextDate,
   getSeriesEndDate,
@@ -128,4 +129,26 @@ test("endRecurringSeries deletes the selected and future occurrences", () => {
   assert.deepEqual(tasks.map(task => task.deleted), [undefined, true, true, undefined]);
   assert.equal(tasks[0].seriesEndDate, "2026-06-12");
   assert.equal(tasks[3].seriesEndDate, undefined);
+});
+
+test("getFollowUpDate returns the next occurrence, never one before today", () => {
+  const task = { id: 1, seriesId: 1, date: "2026-06-12", recurring: "daily" };
+
+  assert.equal(getFollowUpDate([task], task, "2026-06-12"), "2026-06-13");
+  assert.equal(getFollowUpDate([task], task, "2026-06-15"), "2026-06-15");
+});
+
+test("getFollowUpDate returns null when the series already has a later task", () => {
+  const task = { id: 1, seriesId: 1, date: "2026-06-12", recurring: "daily" };
+  const later = { id: 2, seriesId: 1, date: "2026-06-15", recurring: "daily" };
+
+  assert.equal(getFollowUpDate([task, later], task, "2026-06-15"), null);
+  assert.equal(getFollowUpDate([task, { ...later, seriesId: 9 }], task, "2026-06-15"), "2026-06-15");
+});
+
+test("getFollowUpDate skips a deleted occurrence", () => {
+  const task = { id: 1, seriesId: 1, date: "2026-06-12", recurring: "daily" };
+  const deleted = { id: 2, seriesId: 1, date: "2026-06-13", recurring: "daily", deleted: true };
+
+  assert.equal(getFollowUpDate([task, deleted], task, "2026-06-12"), "2026-06-14");
 });
