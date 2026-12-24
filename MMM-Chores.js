@@ -39,7 +39,7 @@ Module.register("MMM-Chores", {
     showRewardsOnMirror: false,   // display reward catalogue (name + cost) at the top of the mirror
     usePointSystem: false,        // use point system instead of level system
     groupPerUserOnMirror: false,  // group tasks by user on mirror instead of showing a single list (only applies when showLevelOnMirror is false)
-    showUnassignedOnMirror: false, // show tasks without an assigned person on the mirror, with a dropdown to claim them
+    allowUnassignedTaskAssignmentOnMirror: false, // allow claiming unassigned tasks directly on the mirror
     leveling: {
       enabled: true,
       mode: "years",
@@ -633,8 +633,8 @@ Module.register("MMM-Chores", {
     const text = document.createTextNode(`${task.name} ${dateText}`);
     li.appendChild(text);
 
-    // Assign dropdown for unassigned tasks (shown when showUnassignedOnMirror is active)
-    if (!task.assignedTo && this.config.showUnassignedOnMirror && this.people && this.people.length) {
+    // Assign dropdown for unassigned tasks
+    if (!task.assignedTo && this.config.allowUnassignedTaskAssignmentOnMirror && this.people && this.people.length) {
       const select = document.createElement("select");
       select.className = "assign-select";
       select.title = "Assign to…";

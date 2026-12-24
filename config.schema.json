@@ -91,7 +91,11 @@
     "showRewardsOnMirror": { "type": "boolean", "default": false },
     "usePointSystem": { "type": "boolean", "default": false },
     "groupPerUserOnMirror": { "type": "boolean", "default": false },
-    "showUnassignedOnMirror": { "type": "boolean", "default": false },
+    "allowUnassignedTaskAssignmentOnMirror": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow unassigned tasks to be assigned from the mirror"
+    },
     "leveling": {
       "type": "object",
       "default": {

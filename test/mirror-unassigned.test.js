@@ -49,7 +49,7 @@ function createModule({ assignmentEnabled = false, grouped = false } = {}) {
       groupPerUserOnMirror: grouped,
       showAnalyticsOnMirror: false,
       showDays: 1,
-      showUnassignedOnMirror: assignmentEnabled,
+      allowUnassignedTaskAssignmentOnMirror: assignmentEnabled,
       textMirrorSize: "small",
       voiceAssistant: { enabled: false }
     },

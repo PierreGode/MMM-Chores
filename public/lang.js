@@ -165,7 +165,7 @@ const LANGUAGES = {
     showRewardsTabLabel: "Show Rewards tab",
     showCoinsOnMirrorLabel: "Show coins on mirror",
     showLevelOnMirrorLabel: "Show level on mirror",
-    showUnassignedOnMirrorLabel: "Show unassigned tasks on mirror",
+    allowUnassignedTaskAssignmentOnMirrorLabel: "Allow assigning unassigned tasks on mirror",
 
     // Settings Modal - Level System
     levelSystemSettingsTitle: "Level System Settings",
@@ -422,7 +422,7 @@ const LANGUAGES = {
     showRewardsTabLabel: "Visa fliken Belöningar",
     showCoinsOnMirrorLabel: "Visa mynt på spegeln",
     showLevelOnMirrorLabel: "Visa nivå på spegeln",
-    showUnassignedOnMirrorLabel: "Visa ej tilldelade uppgifter på spegeln",
+    allowUnassignedTaskAssignmentOnMirrorLabel: "Tillåt tilldelning av ej tilldelade uppgifter på spegeln",
 
     // AI Chatbot
     chatbotToggleLabel: "Aktivera AI-chatbot i admin",
@@ -691,7 +691,7 @@ const LANGUAGES = {
     showRewardsOnMirrorLabel: "Afficher les récompenses disponibles sur le miroir",
     showCoinsOnMirrorLabel: "Afficher les pièces sur le miroir",
     showLevelOnMirrorLabel: "Afficher le niveau sur le miroir",
-    showUnassignedOnMirrorLabel: "Afficher les tâches non assignées sur le miroir",
+    allowUnassignedTaskAssignmentOnMirrorLabel: "Autoriser l’attribution des tâches non assignées sur le miroir",
 
     // Chatbot IA
     chatbotToggleLabel: "Activer le chatbot IA dans l'admin",
@@ -959,7 +959,7 @@ const LANGUAGES = {
     showRewardsTabLabel: "Mostrar pestaña de Recompensas",
     showRewardsOnMirrorLabel: "Mostrar recompensas disponibles en el espejo",
     showLevelOnMirrorLabel: "Mostrar nivel en el espejo",
-    showUnassignedOnMirrorLabel: "Mostrar tareas sin asignar en el espejo",
+    allowUnassignedTaskAssignmentOnMirrorLabel: "Permitir asignar tareas sin asignar en el espejo",
     showCoinsOnMirrorLabel: "Mostrar monedas en el espejo",
 
     // Chatbot de IA
@@ -1229,7 +1229,7 @@ const LANGUAGES = {
     showRewardsOnMirrorLabel: "Verfügbare Belohnungen auf dem Spiegel anzeigen",
     showCoinsOnMirrorLabel: "Münzen auf dem Spiegel anzeigen",
     showLevelOnMirrorLabel: "Level auf dem Spiegel anzeigen",
-    showUnassignedOnMirrorLabel: "Nicht zugeordnete Aufgaben auf dem Spiegel anzeigen",
+    allowUnassignedTaskAssignmentOnMirrorLabel: "Zuweisung nicht zugeordneter Aufgaben auf dem Spiegel erlauben",
 
     // KI-Chatbot
     chatbotToggleLabel: "KI-Chatbot im Admin aktivieren",
@@ -1497,7 +1497,7 @@ const LANGUAGES = {
     showRewardsOnMirrorLabel: "Mostra ricompense disponibili sullo specchio",
     showCoinsOnMirrorLabel: "Mostra monete sullo specchio",
     showLevelOnMirrorLabel: "Mostra livello sullo specchio",
-    showUnassignedOnMirrorLabel: "Mostra compiti non assegnati sullo specchio",
+    allowUnassignedTaskAssignmentOnMirrorLabel: "Consenti l’assegnazione di compiti non assegnati sullo specchio",
 
     // Chatbot IA
     chatbotToggleLabel: "Abilita chatbot IA nell'admin",
@@ -1764,7 +1764,7 @@ const LANGUAGES = {
     showRewardsTabLabel: "Toon tabblad Beloningen",
     showRewardsOnMirrorLabel: "Beschikbare beloningen op de spiegel tonen",
     showLevelOnMirrorLabel: "Toon niveau op spiegel",
-    showUnassignedOnMirrorLabel: "Toon niet-toegewezen taken op spiegel",
+    allowUnassignedTaskAssignmentOnMirrorLabel: "Toewijzing van niet-toegewezen taken op spiegel toestaan",
     showCoinsOnMirrorLabel: "Toon munten op spiegel",
 
     // AI-chatbot
@@ -2032,7 +2032,7 @@ const LANGUAGES = {
     showRewardsTabLabel: "Pokaż kartę Nagrody",
     showRewardsOnMirrorLabel: "Pokaż dostępne nagrody na lustrze",
     showLevelOnMirrorLabel: "Pokaż poziom na lustrze",
-    showUnassignedOnMirrorLabel: "Pokaż nieprzypisane zadania na lustrze",
+    allowUnassignedTaskAssignmentOnMirrorLabel: "Zezwalaj na przypisywanie nieprzypisanych zadań na lustrze",
     showCoinsOnMirrorLabel: "Pokaż monety na lustrze",
 
     // Chatbot AI
@@ -2299,7 +2299,7 @@ const LANGUAGES = {
     showRewardsOnMirrorLabel: "在镜子上显示可用奖励",
     showCoinsOnMirrorLabel: "在镜子上显示金币",
     showLevelOnMirrorLabel: "在镜子上显示等级",
-    showUnassignedOnMirrorLabel: "在镜子上显示未分配的任务",
+    allowUnassignedTaskAssignmentOnMirrorLabel: "允许在镜子上分配未分配的任务",
 
     // AI 聊天机器人
     chatbotToggleLabel: "在管理后台启用 AI 聊天机器人",
@@ -2565,7 +2565,7 @@ const LANGUAGES = {
     showRewardsOnMirrorLabel: "إظهار المكافآت المتاحة على المرآة",
     showCoinsOnMirrorLabel: "إظهار العملات على المرآة",
     showLevelOnMirrorLabel: "إظهار المستوى على المرآة",
-    showUnassignedOnMirrorLabel: "إظهار المهام غير المعينة على المرآة",
+    allowUnassignedTaskAssignmentOnMirrorLabel: "السماح بتعيين المهام غير المعينة على المرآة",
 
     // روبوت الدردشة بالذكاء الاصطناعي
     chatbotToggleLabel: "تمكين روبوت الدردشة بالذكاء الاصطناعي في المسؤول",

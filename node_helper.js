@@ -1264,7 +1264,10 @@ module.exports = NodeHelper.create({
         showRewardsOnMirror: getShowRewardsOnMirror(previousSettings, payload),
         showAnalyticsOnMirror: previousSettings.showAnalyticsOnMirror ?? payload.showAnalyticsOnMirror,
         groupPerUserOnMirror: previousSettings.groupPerUserOnMirror ?? payload.groupPerUserOnMirror ?? false,
-        showUnassignedOnMirror: previousSettings.showUnassignedOnMirror ?? payload.showUnassignedOnMirror ?? false,
+        allowUnassignedTaskAssignmentOnMirror:
+          previousSettings.allowUnassignedTaskAssignmentOnMirror ??
+          payload.allowUnassignedTaskAssignmentOnMirror ??
+          false,
         useAI: previousSettings.useAI ?? payload.useAI,
         chatbotEnabled: previousSettings.chatbotEnabled ?? payload.chatbotEnabled ?? false,
         chatbotVoice: previousSettings.chatbotVoice ?? payload.chatbotVoice ?? "nova",
