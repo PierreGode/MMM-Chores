@@ -34,7 +34,7 @@ function getPersonButtons({ settingsMode, permission = "write" }) {
       getElementById: id => elements[id] || null,
       addEventListener() {}
     },
-    localStorage: { getItem: () => null },
+    localStorage: { getItem: () => null, setItem() {} },
     window: {}
   });
   vm.runInContext(source, context);

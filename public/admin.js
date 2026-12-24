@@ -1398,8 +1398,7 @@ function setLanguage(lang) {
   if (tabs[1]) tabs[1].textContent = t.tabs[1];
   if (tabs[2]) tabs[2].textContent = t.tabs[2] || 'Rewards';
 
-  const themeToggleBtn = document.getElementById('themeToggle');
-  if (themeToggleBtn) themeToggleBtn.title = t.toggleTheme || 'Toggle theme';
+  updateThemeButton(themePreference);
 
   const settingsBtn = document.getElementById("settingsBtn");
   if (settingsBtn) settingsBtn.title = t.settingsBtnTitle || 'Settings';
@@ -3264,23 +3263,62 @@ const root = document.documentElement;
 const themeBtn = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
 const STORAGE_KEY = "mmm-chores-theme";
+const THEME_PREFERENCES = ["system", "light", "dark"];
+const systemThemeMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+let themePreference = THEME_PREFERENCES.includes(localStorage.getItem(STORAGE_KEY))
+  ? localStorage.getItem(STORAGE_KEY)
+  : "system";
 
-const savedTheme = localStorage.getItem(STORAGE_KEY) || "light";
-root.setAttribute("data-theme", savedTheme);
-setIcon(savedTheme);
+function resolveTheme(preference) {
+  if (preference === "system") {
+    return systemThemeMedia?.matches ? "dark" : "light";
+  }
+  return preference;
+}
+
+function applyTheme(preference) {
+  themePreference = preference;
+  const resolvedTheme = resolveTheme(preference);
+  root.setAttribute("data-theme", resolvedTheme);
+  localStorage.setItem(STORAGE_KEY, preference);
+  setIcon(preference);
+  updateThemeButton(preference);
+}
+
+applyTheme(themePreference);
 
 themeBtn.addEventListener("click", () => {
-  const current = root.getAttribute("data-theme");
-  const theme = current === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", theme);
-  localStorage.setItem(STORAGE_KEY, theme);
-  setIcon(theme);
+  const currentIndex = THEME_PREFERENCES.indexOf(themePreference);
+  const nextPreference = THEME_PREFERENCES[(currentIndex + 1) % THEME_PREFERENCES.length];
+  applyTheme(nextPreference);
 });
 
-function setIcon(theme) {
-  themeIcon.className = theme === "dark"
-    ? "bi bi-moon-stars-fill"
-    : "bi bi-brightness-high-fill";
+if (systemThemeMedia) {
+  systemThemeMedia.addEventListener("change", () => {
+    if (themePreference === "system") applyTheme("system");
+  });
+}
+
+function setIcon(preference) {
+  const icons = {
+    dark: "bi bi-moon-stars-fill",
+    light: "bi bi-brightness-high-fill",
+    system: "bi bi-circle-half"
+  };
+  themeIcon.className = icons[preference];
+}
+
+function updateThemeButton(preference) {
+  if (!themeBtn) return;
+  const labels = LANGUAGES[currentLang]?.themeLabels || {
+    system: "Theme: system",
+    light: "Theme: light",
+    dark: "Theme: dark"
+  };
+  const label = labels[preference];
+  themeBtn.title = label;
+  themeBtn.setAttribute("aria-label", label);
+  themeBtn.setAttribute("aria-pressed", preference === "dark" ? "true" : "false");
 }
 
 async function initApp() {

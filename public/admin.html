@@ -1,9 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MMM-Chores Admin</title>
+  <script>
+    (() => {
+      let stored = null;
+      try {
+        stored = localStorage.getItem("mmm-chores-theme");
+      } catch {}
+      const preference = ["system", "light", "dark"].includes(stored) ? stored : "system";
+      const systemDark = window.matchMedia
+        ? window.matchMedia("(prefers-color-scheme: dark)").matches
+        : false;
+      const theme = preference === "system" ? (systemDark ? "dark" : "light") : preference;
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 
   <link href="vendor/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="vendor/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
@@ -37,7 +51,7 @@
 
     <div class="top-controls">
       <div class="theme-switch">
-        <button class="btn btn-outline-secondary btn-icon" id="themeToggle" title="Toggle theme">
+        <button class="btn btn-outline-secondary btn-icon" id="themeToggle" title="Theme: system" aria-label="Theme: system" aria-pressed="false">
           <i class="bi" id="themeIcon"></i>
         </button>
       </div>
