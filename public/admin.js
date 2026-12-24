@@ -1815,7 +1815,9 @@ function setLanguage(lang) {
   const footer = document.getElementById("footerText");
   if (footer) footer.textContent = t.footer;
 
-  document.querySelectorAll("select").forEach(select => {
+  // Translate "Unassigned" in the two dropdowns where you pick a person. Other dropdowns also have
+  // an option without a value, but there it means something else, like "All time" or "No background".
+  document.querySelectorAll("#taskPerson, #editTaskPerson").forEach(select => {
     const unassignedOption = Array.from(select.options).find(opt => opt.value === "");
     if (unassignedOption) unassignedOption.textContent = t.unassigned;
   });
