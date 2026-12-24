@@ -37,7 +37,11 @@ function createTheme({ stored = null, systemDark = false } = {}) {
   };
   const context = vm.createContext({
     Audio: function Audio() {},
-    LANGUAGES: { en: {} },
+    LANGUAGES: {
+      en: {
+        themeLabels: { system: "Theme: system", light: "Theme: light", dark: "Theme: dark" }
+      }
+    },
     MMAdminTasks: { normalizeDoneCutoff: () => "" },
     document: {
       addEventListener() {},
@@ -80,10 +84,12 @@ test("theme button cycles system, light and dark and persists the choice", () =>
   click();
   assert.equal(state.root.dataset.theme, "light");
   assert.equal(state.storage.get("mmm-chores-theme"), "light");
+  assert.equal(state.elements.themeToggle.title, "Theme: light");
 
   click();
   assert.equal(state.root.dataset.theme, "dark");
   assert.equal(state.storage.get("mmm-chores-theme"), "dark");
+  assert.equal(state.elements.themeToggle.title, "Theme: dark");
 
   click();
   assert.equal(state.root.dataset.theme, "light");

@@ -1398,8 +1398,7 @@ function setLanguage(lang) {
   if (tabs[1]) tabs[1].textContent = t.tabs[1];
   if (tabs[2]) tabs[2].textContent = t.tabs[2] || 'Rewards';
 
-  const themeToggleBtn = document.getElementById('themeToggle');
-  if (themeToggleBtn) themeToggleBtn.title = t.toggleTheme || 'Toggle theme';
+  updateThemeButton(themePreference);
 
   const settingsBtn = document.getElementById("settingsBtn");
   if (settingsBtn) settingsBtn.title = t.settingsBtnTitle || 'Settings';
@@ -3283,6 +3282,7 @@ function applyTheme(preference) {
   root.setAttribute("data-theme", resolvedTheme);
   localStorage.setItem(STORAGE_KEY, preference);
   setIcon(preference);
+  updateThemeButton(preference);
 }
 
 applyTheme(themePreference);
@@ -3306,6 +3306,19 @@ function setIcon(preference) {
     system: "bi bi-circle-half"
   };
   themeIcon.className = icons[preference];
+}
+
+function updateThemeButton(preference) {
+  if (!themeBtn) return;
+  const labels = LANGUAGES[currentLang]?.themeLabels || {
+    system: "Theme: system",
+    light: "Theme: light",
+    dark: "Theme: dark"
+  };
+  const label = labels[preference];
+  themeBtn.title = label;
+  themeBtn.setAttribute("aria-label", label);
+  themeBtn.setAttribute("aria-pressed", preference === "dark" ? "true" : "false");
 }
 
 async function initApp() {
