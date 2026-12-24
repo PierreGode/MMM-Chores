@@ -872,7 +872,6 @@ Module.register("MMM-Chores", {
     // Filter out all deleted tasks completely from the mirror
     const visible = this.tasks
       .filter(t => !t.deleted && this.shouldShowTask(t))
-      .filter(t => t.assignedTo || this.config.showUnassignedOnMirror)
       .sort((a, b) => {
         if (a.done && !b.done) return 1;
         if (!a.done && b.done) return -1;
