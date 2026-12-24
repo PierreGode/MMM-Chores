@@ -23,8 +23,8 @@
   --text: #e9ecef;
   --hero-start: #343a40;
   --hero-end: #495057;
-  --card-bg: rgba(30,30,30,0.6);
-  --field-bg: #c4c4c4;
+  --card-bg: rgba(24, 24, 24, 0.92);
+  --field-bg: #303030;
   --shadow: 0 10px 25px rgba(0,0,0,.4);
   --list-hover: rgba(255,255,255,.03);
   --border: rgba(255,255,255,0.12);
@@ -64,6 +64,12 @@ body {
   display: flex;
   flex-direction: column;
   position: relative; /* För positionering av språkval */
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] #loginContainer {
+  background-color: rgba(10, 10, 10, 0.75);
+  background-blend-mode: multiply;
 }
 h1, h2 {
   font-weight: 600;
@@ -207,7 +213,7 @@ h1, h2 {
 }
 [data-theme="dark"] .form-control,
 [data-theme="dark"] .form-select {
-  color: #000;
+  color: var(--text);
 }
 
 /* Buttons with icon */
@@ -527,7 +533,7 @@ select#taskRecurring option[value="first_monday_month"] {
 }
 
 [data-theme="dark"] .modal-header {
-  background-color: rgba(30, 30, 30, 0.8);
+  background-color: rgba(30, 30, 30, 0.92);
   color: var(--text);
   border-bottom: 1px solid var(--border);
 }
@@ -538,7 +544,7 @@ select#taskRecurring option[value="first_monday_month"] {
 }
 
 [data-theme="dark"] .modal-footer {
-  background-color: rgba(30, 30, 30, 0.8);
+  background-color: rgba(30, 30, 30, 0.92);
   color: var(--text);
   border-top: 1px solid var(--border);
 }
@@ -583,7 +589,7 @@ select#taskRecurring option[value="first_monday_month"] {
 }
 
 [data-theme="dark"] .card-header {
-  background-color: rgba(30, 30, 30, 0.8);
+  background-color: rgba(30, 30, 30, 0.92);
   color: var(--text);
   border-bottom-color: var(--border);
 }
@@ -677,16 +683,21 @@ select#taskRecurring option[value="first_monday_month"] {
 [data-theme="dark"] .form-control,
 [data-theme="dark"] .form-select {
   background-color: var(--field-bg);
-  color: #000;
+  color: var(--text);
   border-color: var(--border);
 }
 
 [data-theme="dark"] .form-control:focus,
 [data-theme="dark"] .form-select:focus {
   background-color: var(--field-bg);
-  color: #000;
+  color: var(--text);
   border-color: var(--hero-start);
   box-shadow: 0 0 0 0.25rem rgba(78, 116, 255, 0.25);
+}
+
+[data-theme="dark"] .form-control::placeholder {
+  color: rgba(233, 236, 239, 0.65);
+  opacity: 1;
 }
 
 /* Task points rules and gift points sections */
