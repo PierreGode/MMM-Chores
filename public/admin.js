@@ -451,6 +451,7 @@ function initSettingsForm(settings) {
   const showLevelOnMirror = document.getElementById('settingsShowLevelOnMirror');
   const showLevelOnMirrorContainer = document.getElementById('settingsShowLevelOnMirrorContainer');
   const groupPerUserOnMirror = document.getElementById('settingsGroupPerUserOnMirror');
+  const allowUnassignedTaskAssignmentOnMirror = document.getElementById('settingsAllowUnassignedTaskAssignmentOnMirror');
   const showRedeemedRewards = document.getElementById('settingsShowRedeemedRewards');
   const showRedeemedRewardsContainer = document.getElementById('settingsShowRedeemedRewardsContainer');
   // levelEnable moved to top
@@ -520,6 +521,9 @@ function initSettingsForm(settings) {
   if (showCoinsOnMirror) showCoinsOnMirror.checked = settings.showCoinsOnMirror !== false;
   if (showLevelOnMirror) showLevelOnMirror.checked = settings.showLevelOnMirror !== false;
   if (groupPerUserOnMirror) groupPerUserOnMirror.checked = !!settings.groupPerUserOnMirror;
+  if (allowUnassignedTaskAssignmentOnMirror) {
+    allowUnassignedTaskAssignmentOnMirror.checked = !!settings.allowUnassignedTaskAssignmentOnMirror;
+  }
   if (levelEnable) levelEnable.checked = settings.levelingEnabled !== false;
   if (autoUpdate) autoUpdate.checked = !!settings.autoUpdate;
   if (chatbotEnabledToggle) {
@@ -658,6 +662,9 @@ function initSettingsForm(settings) {
       showRedeemedRewards: showRedeemedRewards ? showRedeemedRewards.checked : true,
       showRewardsOnMirror: showRewardsOnMirror ? showRewardsOnMirror.checked : false,
       groupPerUserOnMirror: groupPerUserOnMirror ? groupPerUserOnMirror.checked : false,
+      allowUnassignedTaskAssignmentOnMirror: allowUnassignedTaskAssignmentOnMirror
+        ? allowUnassignedTaskAssignmentOnMirror.checked
+        : false,
       levelingEnabled: levelingEnabledValue,
       autoUpdate: autoUpdate ? autoUpdate.checked : false,
       chatbotEnabled: (useAI ? useAI.checked : false) && (chatbotEnabledToggle ? chatbotEnabledToggle.checked : false),

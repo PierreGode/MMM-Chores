@@ -36,6 +36,7 @@ const config = {
         showRedeemedRewards: true,
         usePointSystem: false,
         groupPerUserOnMirror: false,
+        allowUnassignedTaskAssignmentOnMirror: false,
         leveling: {
           enabled: true,
           mode: "years",
