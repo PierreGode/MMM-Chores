@@ -438,6 +438,7 @@ function initSettingsForm(settings) {
   // Other settings
   const showPast = document.getElementById('settingsShowPast');
   const hideCompletedFromPreviousDaysChk = document.getElementById('settingsHideCompletedFromPreviousDays');
+  const showDeleteOnMirror = document.getElementById('settingsShowDeleteOnMirror');
   const textSize = document.getElementById('settingsTextSize');
   const dateFmt = document.getElementById('settingsDateFmt');
   const useAI = document.getElementById('settingsUseAI');
@@ -510,6 +511,7 @@ function initSettingsForm(settings) {
   const dataFixStatus = document.getElementById('dataFixStatus');
 
   if (hideCompletedFromPreviousDaysChk) hideCompletedFromPreviousDaysChk.checked = !!settings.hideCompletedFromPreviousDays;
+  if (showDeleteOnMirror) showDeleteOnMirror.checked = !!settings.showDeleteOnMirror;
   if (showPast) showPast.checked = !!settings.showPast;
   if (showRedeemedRewards) showRedeemedRewards.checked = settings.showRedeemedRewards !== false;
   if (textSize) textSize.value = settings.textMirrorSize || 'small';
@@ -650,6 +652,7 @@ function initSettingsForm(settings) {
     const newSettings = {
       useCoinSystem: coinSystemSelected,
       hideCompletedFromPreviousDays: hideCompletedFromPreviousDaysChk ? hideCompletedFromPreviousDaysChk.checked : false,
+      showDeleteOnMirror: showDeleteOnMirror ? showDeleteOnMirror.checked : false,
       usePointSystem: coinSystemSelected,
       showPast: showPast ? showPast.checked : false,
       textMirrorSize: textSize ? textSize.value : 'small',
