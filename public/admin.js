@@ -460,21 +460,6 @@ function initSettingsForm(settings) {
   const aiSettingsContainer = document.getElementById('aiSettingsContainer');
   const chatbotEnabledToggle = document.getElementById('settingsChatbotEnabled');
   const aiAudioEnabledToggle = document.getElementById('settingsAiAudioEnabled');
-  const chatbotVoiceSelect = document.getElementById('settingsChatbotVoice');
-  const chatbotVoiceContainer = document.getElementById('chatbotVoiceContainer');
-
-  const updateVoiceVisibility = () => {
-    if (!chatbotVoiceContainer) return;
-    const aiOn = useAI ? useAI.checked : true;
-    const chatOn = chatbotEnabledToggle ? chatbotEnabledToggle.checked : false;
-    const audioOn = aiAudioEnabledToggle ? aiAudioEnabledToggle.checked : false;
-    const show = aiOn && chatOn && audioOn;
-    chatbotVoiceContainer.style.display = show ? '' : 'none';
-    chatbotVoiceContainer.classList.toggle('d-none', !show);
-    chatbotVoiceContainer.hidden = !show;
-    chatbotVoiceContainer.setAttribute('aria-hidden', show ? 'false' : 'true');
-  };
-
   const updateAiSettingsVisibility = () => {
     const aiOn = useAI ? useAI.checked : true;
     if (aiSettingsContainer) {
@@ -487,19 +472,10 @@ function initSettingsForm(settings) {
       if (chatbotEnabledToggle) chatbotEnabledToggle.checked = false;
       if (aiAudioEnabledToggle) aiAudioEnabledToggle.checked = false;
     }
-    updateVoiceVisibility();
   };
 
   if (useAI) {
     useAI.addEventListener('change', updateAiSettingsVisibility);
-  }
-
-  if (chatbotEnabledToggle) {
-    chatbotEnabledToggle.addEventListener('change', updateVoiceVisibility);
-  }
-
-  if (aiAudioEnabledToggle) {
-    aiAudioEnabledToggle.addEventListener('change', updateVoiceVisibility);
   }
 
   updateAiSettingsVisibility();
@@ -534,7 +510,6 @@ function initSettingsForm(settings) {
   if (aiAudioEnabledToggle) {
     aiAudioEnabledToggle.checked = !!settings.chatbotTtsEnabled;
   }
-  if (chatbotVoiceSelect) chatbotVoiceSelect.value = settings.chatbotVoice || 'nova';
   updateAiSettingsVisibility();
   aiChatTtsEnabled = !!settings.chatbotEnabled && !!settings.chatbotTtsEnabled && settings.useAI !== false;
   if (pushoverEnable) pushoverEnable.checked = !!settings.pushoverEnabled;
@@ -672,7 +647,7 @@ function initSettingsForm(settings) {
       autoUpdate: autoUpdate ? autoUpdate.checked : false,
       chatbotEnabled: (useAI ? useAI.checked : false) && (chatbotEnabledToggle ? chatbotEnabledToggle.checked : false),
       chatbotTtsEnabled: (useAI ? useAI.checked : false) && (aiAudioEnabledToggle ? aiAudioEnabledToggle.checked : false),
-      chatbotVoice: chatbotVoiceSelect ? chatbotVoiceSelect.value : 'nova',
+      chatbotVoice: settings.chatbotVoice || 'nova',
       pushoverEnabled: pushoverEnable ? pushoverEnable.checked : false,
       reminderTime: reminderTime ? reminderTime.value : '',
       background: backgroundSelect ? backgroundSelect.value : '',
@@ -687,7 +662,7 @@ function initSettingsForm(settings) {
         useAI: useAI ? useAI.checked : false,
         chatbotEnabled: (useAI ? useAI.checked : false) && (chatbotEnabledToggle ? chatbotEnabledToggle.checked : false),
         chatbotTtsEnabled: (useAI ? useAI.checked : false) && (aiAudioEnabledToggle ? aiAudioEnabledToggle.checked : false),
-        chatbotVoice: chatbotVoiceSelect ? chatbotVoiceSelect.value : 'nova',
+        chatbotVoice: settings.chatbotVoice || 'nova',
         background: backgroundSelect ? backgroundSelect.value : '',
         showRewardsTab: showRewardsTab ? showRewardsTab.checked : true
       };
@@ -1063,7 +1038,7 @@ async function speakAiResponse(text, audioBase64, onComplete) {
     return;
   }
 
-  // If we have OpenAI TTS audio, play it
+  // Support audio from older servers, if present.
   if (audioBase64) {
     try {
       const audioBlob = new Blob(
@@ -1103,38 +1078,40 @@ async function speakAiResponse(text, audioBase64, onComplete) {
     } catch (err) {
       console.error('Failed to process audio:', err);
       // Fallback if audio processing fails
-      window.isAiSpeaking = false; // Reset flag before fallback
     }
   }
 
   // Fallback to browser TTS if no audio provided
-  fallbackToWebSpeech(text, finishSpeaking);
+  await fallbackToWebSpeech(text, finishSpeaking);
 }
 
 async function fallbackToWebSpeech(text, onComplete) {
-  if (!text || !aiChatTtsEnabled) {
+  let completed = false;
+  const finish = () => {
+    if (completed) return;
+    completed = true;
     if (onComplete) onComplete();
+  };
+  if (!text || !aiChatTtsEnabled || !('speechSynthesis' in window)) {
+    finish();
     return;
   }
-  if ('speechSynthesis' in window) {
-    // Ensure any ongoing speech is cancelled
+  try {
     window.speechSynthesis.cancel();
-    // Do NOT stop mic here either.
-
     const pauseMs = ttsAudio.pauseMs || DEFAULT_TTS_AUDIO.pauseMs;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = resolveAiChatLocale();
     utterance.rate = 1.0;
     utterance.pitch = 1.0;
     utterance.volume = clamp(ttsAudio.volume, 0, 1);
-    utterance.onend = () => {
-      if (onComplete) onComplete();
-    };
+    utterance.onend = finish;
+    utterance.onerror = finish;
 
     await waitMs(pauseMs);
-    speechSynthesis.speak(utterance);
-  } else {
-    if (onComplete) onComplete();
+    window.speechSynthesis.speak(utterance);
+  } catch (err) {
+    console.error('Browser speech failed:', err);
+    finish();
   }
 }
 
@@ -1457,10 +1434,6 @@ function setLanguage(lang) {
   if (chatbotLbl) chatbotLbl.textContent = t.chatbotToggleLabel || 'Enable AI chatbot in admin';
   const chatbotHelp = document.getElementById('settingsChatbotHelp');
   if (chatbotHelp) chatbotHelp.textContent = t.chatbotToggleHelp || 'Show a chat box with text and microphone support on the dashboard.';
-  const chatbotVoiceLbl = document.getElementById('settingsChatbotVoiceLabel');
-  if (chatbotVoiceLbl) chatbotVoiceLbl.textContent = t.chatbotVoiceLabel || 'Voice';
-  const chatbotVoiceHelp = document.getElementById('settingsChatbotVoiceHelp');
-  if (chatbotVoiceHelp) chatbotVoiceHelp.textContent = t.chatbotVoiceHelp || 'Choose the AI voice for spoken responses.';
   const aiChatTitle = document.getElementById('aiChatTitle');
   if (aiChatTitle) aiChatTitle.textContent = t.aiChatTitle || 'AI Chatbot';
   const aiChatSubtitle = document.getElementById('aiChatSubtitle');

@@ -179,7 +179,7 @@ const LANGUAGES = {
     // Settings Modal - AI Features
     aiFeaturesTitle: "AI Features",
     aiAudioLabel: "Enable AI audio",
-    aiAudioHelp: "Enable text-to-speech responses.",
+    aiAudioHelp: "Read replies using your browser’s voice, when supported.",
     voiceNova: "Nova - Friendly female",
     voiceAlloy: "Alloy - Neutral",
     voiceEcho: "Echo - Male",
@@ -457,7 +457,7 @@ const LANGUAGES = {
     // Inställningar - AI-funktioner
     aiFeaturesTitle: "AI-funktioner",
     aiAudioLabel: "Aktivera AI-ljud",
-    aiAudioHelp: "Aktivera text-till-tal-svar.",
+    aiAudioHelp: "Läs upp svar med webbläsarens röst, om den stöds.",
     voiceNova: "Nova - Vänlig kvinna",
     voiceAlloy: "Alloy - Neutral",
     voiceEcho: "Echo - Manlig",
@@ -728,7 +728,7 @@ const LANGUAGES = {
     // Paramètres - Fonctionnalités IA
     aiFeaturesTitle: "Fonctionnalités IA",
     aiAudioLabel: "Activer l'audio IA",
-    aiAudioHelp: "Activer les réponses vocales.",
+    aiAudioHelp: "Lire les réponses avec la voix du navigateur, si disponible.",
     voiceNova: "Nova - Femme amicale",
     voiceAlloy: "Alloy - Neutre",
     voiceEcho: "Echo - Homme",
@@ -999,7 +999,7 @@ const LANGUAGES = {
     // Configuración - Funciones de IA
     aiFeaturesTitle: "Funciones de IA",
     aiAudioLabel: "Habilitar audio de IA",
-    aiAudioHelp: "Habilitar respuestas de texto a voz.",
+    aiAudioHelp: "Leer las respuestas con la voz del navegador, si es compatible.",
     voiceNova: "Nova - Mujer amigable",
     voiceAlloy: "Alloy - Neutral",
     voiceEcho: "Echo - Hombre",
@@ -1270,7 +1270,7 @@ const LANGUAGES = {
     // Einstellungen - KI-Funktionen
     aiFeaturesTitle: "KI-Funktionen",
     aiAudioLabel: "KI-Audio aktivieren",
-    aiAudioHelp: "Text-zu-Sprache-Antworten aktivieren.",
+    aiAudioHelp: "Antworten mit der Browserstimme vorlesen, sofern unterstützt.",
     voiceNova: "Nova - Freundliche Frau",
     voiceAlloy: "Alloy - Neutral",
     voiceEcho: "Echo - Mann",
@@ -1540,7 +1540,7 @@ const LANGUAGES = {
     // Impostazioni - Funzionalità IA
     aiFeaturesTitle: "Funzionalità IA",
     aiAudioLabel: "Abilita audio IA",
-    aiAudioHelp: "Abilita risposte text-to-speech.",
+    aiAudioHelp: "Leggi le risposte con la voce del browser, se supportata.",
     voiceNova: "Nova - Donna amichevole",
     voiceAlloy: "Alloy - Neutrale",
     voiceEcho: "Echo - Uomo",
@@ -1810,7 +1810,7 @@ const LANGUAGES = {
     // Instellingen - AI-functies
     aiFeaturesTitle: "AI-functies",
     aiAudioLabel: "Schakel AI-audio in",
-    aiAudioHelp: "Schakel tekst-naar-spraak antwoorden in.",
+    aiAudioHelp: "Lees antwoorden voor met de browserstem, indien ondersteund.",
     voiceNova: "Nova - Vriendelijke vrouw",
     voiceAlloy: "Alloy - Neutraal",
     voiceEcho: "Echo - Man",
@@ -2080,7 +2080,7 @@ const LANGUAGES = {
     // Ustawienia - Funkcje AI
     aiFeaturesTitle: "Funkcje AI",
     aiAudioLabel: "Włącz dźwięk AI",
-    aiAudioHelp: "Włącz odpowiedzi tekst na mowę.",
+    aiAudioHelp: "Odczytuj odpowiedzi głosem przeglądarki, jeśli jest obsługiwany.",
     voiceNova: "Nova - Przyjazna kobieta",
     voiceAlloy: "Alloy - Neutralny",
     voiceEcho: "Echo - Mężczyzna",
@@ -2348,7 +2348,7 @@ const LANGUAGES = {
     // 设置 - AI 功能
     aiFeaturesTitle: "AI 功能",
     aiAudioLabel: "启用 AI 音频",
-    aiAudioHelp: "启用文本转语音响应。",
+    aiAudioHelp: "在支持的情况下，使用浏览器语音朗读回复。",
     voiceNova: "Nova - 友好的女性",
     voiceAlloy: "Alloy - 中性",
     voiceEcho: "Echo - 男性",
@@ -2616,7 +2616,7 @@ const LANGUAGES = {
     // الإعدادات - ميزات الذكاء الاصطناعي
     aiFeaturesTitle: "ميزات الذكاء الاصطناعي",
     aiAudioLabel: "تمكين صوت الذكاء الاصطناعي",
-    aiAudioHelp: "تمكين استجابات تحويل النص إلى كلام.",
+    aiAudioHelp: "قراءة الردود بصوت المتصفح عند توفر الدعم.",
     voiceNova: "Nova - أنثى ودودة",
     voiceAlloy: "Alloy - محايد",
     voiceEcho: "Echo - ذكر",

@@ -22,7 +22,7 @@
 ### 🤖 Chatbot con IA
 - **Asistente inteligente**: chatbot con tecnología de OpenAI integrado en el panel de administración.
 - **Interacción por voz**: habla con tu lista de tareas (requiere SSL/HTTPS).
-- **Texto a voz**: escucha respuestas con seis voces IA naturales (se necesita certificado SSL "https" para que funcione el micrófono).
+- **Texto a voz**: escucha las respuestas con la voz del navegador, si es compatible. El chat de texto sigue funcionando sin voz.
 - **Contexto consciente**: pregunta por tareas próximas, puntos de cada persona o recompensas disponibles.
 
 ### Usuarios
