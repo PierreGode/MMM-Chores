@@ -25,7 +25,7 @@
 ### 🤖 AI Chatbot
 - **Smart Assistant**: Integrated OpenAI-powered chatbot in the admin dashboard.
 - **Voice Interaction**: Speak to your chores list! (Requires SSL/HTTPS).
-- **Text-to-Speech**: Hear responses with six natural-sounding AI voices.  ( ssl cert is needed "https" for microphone to work)
+- **Text-to-Speech**: Hear responses with your browser’s text-to-speech voice, where supported. Text chat continues to work without speech.
 - **Context Aware**: Ask about upcoming tasks, people's points, or available rewards.
 
 ### Users
