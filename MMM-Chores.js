@@ -229,8 +229,7 @@ Module.register("MMM-Chores", {
     if (diffDays < 0) {
       // Task is in the past. Respect the showPast setting and only display
       // unfinished tasks when enabled. Completed past tasks are always hidden.
-      const canDelete = this.config.showDeleteOnMirror && task.assignedTo && !task.done;
-      if (!showPast && !canDelete) return false;
+      if (!showPast) return false;
       return !task.done;
     }
     return diffDays < showDays;
