@@ -87,11 +87,16 @@ function task(overrides = {}) {
   };
 }
 
-test("delete mode keeps eligible overdue tasks visible without showPast", () => {
+test("delete mode does not override showPast", () => {
   const { module } = createModule();
 
-  assert.equal(module.shouldShowTask(task()), true);
+  assert.equal(module.shouldShowTask(task()), false);
   assert.equal(module.shouldShowTask(task({ assignedTo: null })), false);
+  assert.equal(module.shouldShowTask(task({ done: true })), false);
+
+  module.config.showPast = true;
+  assert.equal(module.shouldShowTask(task()), true);
+  assert.equal(module.shouldShowTask(task({ assignedTo: null })), true);
   assert.equal(module.shouldShowTask(task({ done: true })), false);
 });
 
